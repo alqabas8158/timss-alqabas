@@ -862,6 +862,19 @@ body.calm .fx,body.calm .rip{display:none!important}
 .tprog i{display:block;height:8px;border-radius:9px;background:var(--at,#e3f1fb);overflow:hidden;max-width:180px}
 .tprog i b{display:block;height:100%;border-radius:9px;background:var(--a,#0077BE);transition:width .6s}
 .tprog em{font-style:normal;font-size:12px;color:#557189;font-weight:600}
+
+/* hero balance on every screen */
+@media (min-width:900px) and (min-height:400px){
+ .badge{width:clamp(96px,17vh,170px)!important}
+ .heroTop{align-items:center}
+ .typeLine{font-size:clamp(18px,3.4vh,30px)!important}
+ .lvl{font-size:clamp(12px,1.8vh,15px)!important}.lvl .bar{max-width:220px;height:clamp(8px,1.1vh,11px)}
+ .chalBtn{font-size:clamp(13px,2vh,17px)!important;padding:clamp(4px,.8vh,8px) clamp(12px,1.4vw,18px)!important}
+ .hero h1{font-size:clamp(26px,5.4vh,54px)!important;margin-top:clamp(4px,1.2vh,14px)}
+ .tile{max-height:250px!important}
+ .ecard b{font-size:clamp(14px,2.2vh,19px)!important}
+}
+@media (min-width:1500px){.wrap{max-width:1500px!important}.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}}
 </style>
 <section id="v-about" class="view hide">
   <div class="pagehead"><div class="wrap"><h1>ما دراسة TIMSS؟</h1><p>الدراسة الدولية للاتجاهات في الرياضيات والعلوم — للصفين الرابع والثامن.</p></div></div>
@@ -969,7 +982,7 @@ const speakable=h=>{const d=document.createElement('div');d.innerHTML=String(h).
    .replace(/(^|\s)هـ(\s|$)/g,'$1هاء$2').replace(/\bTIMSS\b/g,'تِمْز').replace(/[٪%]/g,' بالمئة').replace(/°/g,' درجة').replace(/\.{3,}|…+/g,' فراغ ').replace(/[|○]/g,'، ').replace(/[()«»"]/g,' ').replace(/\s+/g,' ').trim()};
 let speaking=false;
 const toast=t=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0d2a3f;color:#fff;padding:12px 18px;border-radius:14px;z-index:70;max-width:92vw;font-size:15px';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)};
-const chunks=t=>{const out=[];let cur='';t.split(/(?<=[.؟?!،:؛])\s+/).forEach(p=>{if((cur+' '+p).length>170&&cur){out.push(cur);cur=p}else cur=cur?cur+' '+p:p});if(cur)out.push(cur);return out};
+const chunks=t=>{const out=[];let cur='';t.replace(/([.؟?!،:؛])\s+/g,'$1\n').split('\n').forEach(p=>{if((cur+' '+p).length>170&&cur){out.push(cur);cur=p}else cur=cur?cur+' '+p:p});if(cur)out.push(cur);return out};
 let sayGen=0;
 const say=(t,force)=>{try{if(speaking&&!force){speechSynthesis.cancel();speaking=false;sayGen++;return}
   speechSynthesis.cancel();const g=++sayGen;const parts=chunks(speakable(t));speaking=true;
@@ -1306,7 +1319,7 @@ function renderMe(){
    <div class="card"><h2>الاختبارات التجريبية</h2>${u.tests.length?`<ul class="lst">${u.tests.slice(-10).reverse().map(t=>`<li>${new Date(t.ts).toLocaleDateString('ar-OM')} — ${({math:'الرياضيات',science:'العلوم',mix:'مختلط'})[t.subj]}: <b>${toAr(t.sc)} من ${toAr(t.tot)}</b> في ${toAr(Math.ceil(t.secs/60))} دقيقة</li>`).join('')}</ul>`:'<p>لم تخض اختبارًا بعد. <a href="#test" style="color:var(--blue)">ابدأ الآن</a></p>'}</div>
    <div class="card"><h2>تقرير لولي الأمر والمعلمة</h2><p>انسخ ملخص التقدم وأرسله عبر الواتساب.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="copyRep">نسخ التقرير</button>${users.length>1?`<span class="tg">${users.map(n=>`<button data-u="${esc(n)}" class="${n===DB.cur?'sel':''}">${esc(DB.users[n].name||n)}</button>`).join('')}</span>`:''}</div><p id="copied" style="color:var(--ok)"></p><p class="src">${u.guest?'🎮 أنت في وضع التدريب بدون رقم سري، ونتائجك لا تُحفظ. ادخل برقمك السري من الصفحة الرئيسية لتُحفظ.':URL_?(u.code?'نتائجك تُرسل إلى معلمتك تلقائيًا.'+(DB.queue.length?' (بعضها ينتظر الاتصال بالإنترنت)':''):'ادخل برقمك السري من الصفحة الرئيسية لتصل نتائجك إلى معلمتك.'):'تُحفظ النتائج على هذا الجهاز.'}</p></div>`;
   tabCards($('#meBody'),'me');loadBoard();
-  $('#copyRep').onclick=()=>{const t=`تقرير منصة القبس | TIMSS 2027 – الصف الرابع\nالطالب: ${name}${u.cls?' – الصف '+u.cls:''}\nالنجوم: ${totalStars()} من ${ALL.length*3}\nالدروس المنجزة: ${done.length} من ${ALL.length}\n`+done.map(l=>`- ${l.title}: ${u.lessons[l.id].best}/${l.qs.length} صحيحة (${'⭐'.repeat(u.lessons[l.id].stars)})`).join('\n')+(u.tests.length?`\nآخر اختبار تجريبي: ${u.tests.at(-1).sc} من ${u.tests.at(-1).tot}`:'');
+  $('#copyRep').onclick=()=>{const t=`تقرير منصة القبس | TIMSS 2027 – الصف الرابع\nالطالب: ${name}${u.cls?' – الصف '+u.cls:''}\nالنجوم: ${totalStars()} من ${ALL.length*3}\nالدروس المنجزة: ${done.length} من ${ALL.length}\n`+done.map(l=>`- ${l.title}: ${u.lessons[l.id].best}/${l.qs.length} صحيحة (${'⭐'.repeat(u.lessons[l.id].stars)})`).join('\n')+(u.tests.length?`\nآخر اختبار تجريبي: ${u.tests[u.tests.length-1].sc} من ${u.tests[u.tests.length-1].tot}`:'');
     navigator.clipboard.writeText(t).then(()=>$('#copied').textContent='تم النسخ ✔',()=>$('#copied').textContent='تعذّر النسخ في هذا المتصفح.')};
   $$('#meBody [data-u]').forEach(b=>b.onclick=()=>{DB.cur=b.dataset.u;save();refreshTop();renderMe();hello()})}
 
