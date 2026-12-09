@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة القبس | TIMSS 2027</title>
+<meta name="claude:search" content="منصة تدريب عربية لطلبة الصف الرابع على اختبار TIMSS في الرياضيات والعلوم، فيها دروس قصيرة وأنشطة تفاعلية بالصور مع تصحيح فوري ونجوم واختبار تجريبي. تضم ركنًا لأولياء الأمور يشرح الدراسة الدولية ونصائح الدعم في البيت، ومعجمًا للمفردات. تصميمها أزرق وأبيض بهوية نفكر نتعلم نرتقي.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, clear and encouraging — a school platform for 9-year-olds and their parents
+   IDEA: the TIMSS 2027 Oman mark — four rounded "leaf" tiles (chart, calculator, atom, flask) become the doors of the platform
+   PICTURE: the four big tiles on the home screen; real pictures from the ministry's enrichment book inside the questions
+   COLOUR and TYPE: identity blue #0077BE fields and white, sun-yellow stars as the one accent; Cairo
+   LAYOUT: blue header band, one working stage below; a lesson is idea card then one question at a time */
+:root{color-scheme:light dark;--blue:#0077BE;--bg:light-dark(#f3f8fc,#061a29);--card:light-dark(#ffffff,#0c2a40);--ink:light-dark(#0d2a3f,#e8f3fb);--soft:light-dark(#557189,#9fbdd3);--line:light-dark(#d5e5f1,#1d4563);--tint:light-dark(#e6f2fa,#0f3550);--deep:light-dark(#005a91,#02111c);--sun:#ffb81c;--ok:#16a06b;--okbg:light-dark(#e3f7ee,#0b3a2a);--bad:#d9434b;--badbg:light-dark(#fdeced,#3d1519)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Cairo",Tahoma,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:auto;padding:0 max(4vw,14px)}
+.hide{display:none!important}
+.btn{border:0;border-radius:14px;min-height:48px;padding:10px 22px;font-weight:600;background:var(--blue);color:#fff;transition:transform .15s}.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--tint);color:var(--ink)}.btn.sun{background:var(--sun);color:#1d1400}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px #0003}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:66px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-inline-end:auto}
+.brand .pill{background:#fff;border-radius:12px;padding:4px 8px;display:flex}.brand img{height:34px;width:auto}
+.brand b{font-size:16px;line-height:1.2;display:block}.brand small{font-size:13px;opacity:.85}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;order:3;width:100%}
+.nav a{flex:none;color:#fff;text-decoration:none;padding:7px 11px;border-radius:99px;font-size:15px;opacity:.9}
+.tools{flex:none}
+.qbox{scroll-margin-top:84px}
+@media(max-width:1239px){.qbox{scroll-margin-top:150px}}
+.qimg.big{max-height:62vh;max-width:min(100%,680px);width:auto}
+@media(max-width:700px){.top{position:static}.qbox{scroll-margin-top:10px}}
+@media(max-width:520px){.brand small{display:none}.brand img{height:28px}.brand b{font-size:15px}.chip{padding:5px 10px}}
+.nav a.on{background:#fff;color:var(--blue);opacity:1;font-weight:600}
+.tools{display:flex;gap:8px;align-items:center}
+.chip{display:flex;align-items:center;gap:6px;background:#ffffff26;border-radius:99px;padding:6px 12px;font-weight:600;border:0;color:#fff;min-height:40px}
+.star{width:22px;height:22px;fill:var(--sun);flex:none}
+@media(min-width:1240px){.nav{order:0;width:auto}.brand{margin-inline-end:0}.nav{margin-inline-end:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><span class="pill"><img src="img/logo_color.png" alt="TIMSS 2027 سلطنة عمان — نفكّر نتعلّم نرتقي"></span><span><b>منصة القبس</b><small><span dir="ltr">TIMSS 2027</span> · الصف الرابع</small></span></a>
+  <nav class="nav" id="nav">
+    <a href="#home">الرئيسية</a><a href="#math">الرياضيات</a><a href="#science">العلوم</a><a href="#enrich">المادة الإثرائية</a><a href="#timss">أسئلة TIMSS الدولية</a><a href="#test">اختبار تجريبي</a><a href="#about">ما TIMSS؟</a><a href="#parents">ولي الأمر</a><a href="#words">المفردات</a><a href="#me">إنجازاتي</a>
+  </nav>
+  <div class="tools">
+    <button class="chip" id="sndBtn" aria-label="الصوت">🔊</button>
+    <a class="chip" href="#me" style="text-decoration:none"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.9 1.6 7.1L12 17.7 5.6 21.3l1.6-7.1L1.8 9.3 9 8.6z"/></svg><span id="starCount">0</span></a>
+  </div>
+</div></header>
+
+<div id="gbar" class="gbar hide">🎮 وضع التدريب بدون رقم سري: نتائجك لا تُحفظ. <a href="#home" style="color:inherit">ادخل برقمك السري</a> لتُحفظ وتصل إلى معلمتك.</div>
+<main id="app">
+
+<!-- HOME -->
+<style>
+.hero{background:var(--blue);color:#fff;padding:clamp(22px,4vw,48px) 0 clamp(36px,5vw,64px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.25;font-weight:800;letter-spacing:0}
+.heroLogo{width:min(360px,80%);height:auto;display:block;margin-bottom:22px}
+.hero .lead{font-size:18px}.hero .lead b{font-size:20px}
+.hero::before{content:'';position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(160deg,transparent 40%,#ffffff10 40% 55%,transparent 55%),linear-gradient(200deg,transparent 50%,#00000012 50% 66%,transparent 66%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero p{font-size:18px;opacity:.92;max-width:34em}
+.hello{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.hello input{border:0;border-radius:14px;min-height:48px;padding:8px 14px;font-size:16px;width:min(260px,100%);color:#0d2a3f;background:#fff}
+.entry{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;margin-top:18px;max-width:720px}.ecard{background:#ffffff1f;border:2px solid #ffffff40;border-radius:20px;padding:14px;color:#fff;text-align:start;display:flex;flex-direction:column;gap:2px}.ecard b{font-size:18px}.ecard small{opacity:.85;font-size:14px}.ecard .hello{margin-top:10px}.ecard .login{grid-template-columns:1fr 1fr}.ecard .login #nameIn{grid-column:1/-1;order:-1}.ecard .login #nameBtn{grid-column:1/-1}.ecard.guest{cursor:pointer;justify-content:space-between}.ecard.guest .btn{margin-top:10px;background:#fff;color:#0077BE;display:grid;place-items:center}
+@media(max-width:700px){.entry{grid-template-columns:1fr}}
+.gbar{background:#ffb81c;color:#1d1400;text-align:center;padding:6px 12px;font-size:15px;font-weight:600}
+.login{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.8fr) auto}.login input{width:100%}.lmsg{grid-column:1/-1;font-size:15px;min-height:0}.lmsg:not(:empty){background:#fff;color:#8a1c22;border-radius:12px;padding:6px 12px}
+@media(max-width:560px){.login{grid-template-columns:1fr 1fr}.login #nameIn{grid-column:1/-1;order:-1}}
+.tags{margin-top:16px;font-size:14px;opacity:.85;display:flex;gap:12px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px);position:relative}
+.tile{background:#fff;color:var(--blue);text-decoration:none;aspect-ratio:1.08;border-radius:34px;padding:clamp(14px,2.2vw,24px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 0 #0003,0 2px 0 #fff8 inset;transition:transform .2s}
+.tile:hover{transform:translateY(-4px)}
+.tile:nth-child(1){border-bottom-left-radius:6px}.tile:nth-child(2){border-bottom-right-radius:6px}.tile:nth-child(3){border-top-left-radius:6px}.tile:nth-child(4){border-top-right-radius:6px}
+.tile svg{width:clamp(46px,7vw,76px);height:auto;stroke:var(--blue);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:clamp(19px,2.4vw,26px);display:block;line-height:1.15}.tile small{font-size:14px;color:#557189;display:block}
+.tiles .dia{position:absolute;width:30px;height:30px;background:var(--sun);transform:rotate(45deg);top:50%;left:50%;margin:-15px 0 0 -15px;border-radius:6px;z-index:2;box-shadow:0 0 0 6px var(--blue)}
+.band2{padding:clamp(26px,4vw,52px) 0}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.row3 .card h3{font-size:20px;margin-bottom:6px}.row3 .card p{margin:0;color:var(--soft)}
+.parentBand{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--deep);color:#fff;border-radius:26px;padding:clamp(18px,3vw,30px);margin-top:18px}
+.enrBand{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,34px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(14px,2.4vw,24px);margin-top:18px;text-decoration:none;color:var(--ink)}.enrBand img{width:100%;border-radius:18px;display:block}.enrBand small{color:var(--blue);font-weight:600}.enrBand b{display:block;font-size:clamp(22px,2.8vw,32px);line-height:1.2;margin:4px 0 8px;text-wrap:balance}.enrBand p{margin:0 0 14px;color:var(--soft)}.enrBand .btn{display:inline-grid;place-items:center}
+@media(max-width:760px){.enrBand{grid-template-columns:1fr}}
+.relPic{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border-radius:18px;padding:8px}.relPic img{border-radius:10px;height:180px;object-fit:cover;object-position:top}
+.parentBand .ic{font-size:44px}.parentBand p{margin:4px 0 0;opacity:.88}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.row3{grid-template-columns:1fr}.parentBand{grid-template-columns:1fr;text-align:center}}
+</style>
+<section id="v-home" class="view">
+  <div class="hero"><div class="wrap">
+    <div>
+      <img class="heroLogo" src="img/logo_white.png" alt="TIMSS 2027 سلطنة عُمان — نفكّر نتعلّم نرتقي">
+      <h1>هل أنت جاهز لاختبار <bdi>TIMSS 2027</bdi>؟</h1>
+      <p class="lead"><b>منصة القبس للتدريب على <span dir="ltr">TIMSS</span></b><br>لطلبة الصف الرابع في الرياضيات والعلوم: أنشطة تفاعلية بالصور، وتصحيح فوري، ونجوم تحفّزك.</p>
+      <div class="entry" id="loginBox"><div class="ecard"><b>🔐 الدخول برقمي السري</b><small>تُحفظ نتيجتي وتصل إلى معلمتي</small><div class="hello login"><input id="codeIn" placeholder="الرقم السري" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="الرقم السري"><input id="nameIn" placeholder="اسمك" maxlength="40" autocomplete="off" aria-label="الاسم"><input id="clsIn" placeholder="الصف ٤/٢" maxlength="12" list="clsList" autocomplete="off" aria-label="الصف"><datalist id="clsList"><option value="٤/١"><option value="٤/٢"><option value="٤/٣"><option value="٤/٤"><option value="٤/٥"><option value="٤/٦"></datalist><button class="btn sun" id="nameBtn">دخول</button><div id="loginMsg" class="lmsg"></div></div></div><button class="ecard guest" id="guestBtn"><b>🎮 الدخول بدون رقم سري</b><small>للتدريب فقط، لا تُحفظ النتيجة</small><span class="btn ghost">ابدأ التدريب</span></button></div>
+      <div class="hello hide" id="helloBox"><span style="font-size:20px">أهلًا <b id="helloName"></b> 👋 <small id="helloCls" style="opacity:.85"></small></span><button class="btn ghost" id="switchBtn" style="background:#ffffff26;color:#fff">طالب آخر</button></div>
+      <div class="tags"><span dir="ltr">TIMSS 2027 / Oman</span><span>#نفكر_نتعلم_نرتقي</span><span>#TIMSS2027_سلطنة_عمان</span></div>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="#test"><svg viewBox="0 0 48 48"><path d="M8 8v32h32"/><path d="M14 32l8-9 6 5 11-13"/><path d="M33 15h6v6"/></svg><span><b>اختبار تجريبي</b><small>أسئلة مختلطة من المادة الإثرائية</small></span></a>
+      <a class="tile" href="#math"><svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="5"/><path d="M15 15h7M18.5 11.5v7M27 15h7M15 30l6 6M21 30l-6 6M27 31h7M27 35h7"/></svg><span><b>الرياضيات</b><small>٥ مخرجات تعليمية · أعداد وهندسة وبيانات</small></span></a>
+      <a class="tile" href="#about"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="3"/><ellipse cx="24" cy="24" rx="17" ry="7"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(-60 24 24)"/></svg><span><b>ما TIMSS؟</b><small>تعرّف على الدراسة الدولية</small></span></a>
+      <a class="tile" href="#science"><svg viewBox="0 0 48 48"><path d="M19 6h10M21 6v13L9 38a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 38L27 19V6"/><path d="M14 31h20"/></svg><span><b>العلوم</b><small>١٥ موضوعًا · فيزياء وأرض وأحياء</small></span></a>
+      <i class="dia"></i>
+    </div>
+  </div></div>
+  <div class="band2"><div class="wrap">
+    <div class="row3">
+      <div class="card"><h3>١. اقرأ الفكرة</h3><p>كل درس يبدأ بفكرة قصيرة واضحة من المادة الإثرائية لوزارة التعليم.</p></div>
+      <div class="card"><h3>٢. تدرّب واكتشف</h3><p>اختر الصورة الصحيحة، رتّب، صِل، واكتب الأرقام. لك محاولتان في كل سؤال.</p></div>
+      <div class="card"><h3>٣. اجمع النجوم</h3><p>كلما أتقنت الدرس زادت نجومك. جرّب الاختبار التجريبي لتعرف مستواك.</p></div>
+    </div>
+    <a class="enrBand" href="#enrich"><img src="img/cover.jpg" alt="غلاف المادة الإثرائية للصف الرابع"><span><small>من وزارة التعليم</small><b>المادة الإثرائية الداعمة لتجويد تعلّم العلوم والرياضيات</b><p>حُلّ أنشطة المادة الإثرائية وأسئلتها كما في الكتاب، صفحة بصفحة، ولكن تفاعليًا مع تصحيح فوري.</p><span class="btn sun">افتح المادة الإثرائية وابدأ الحل</span></span></a>
+    <a class="enrBand relBand" href="#timss"><span class="relPic"><img src="img/rel/m03_002.jpg" alt=""><img src="img/rel/s95_133.jpg" alt=""></span><span><small>أسئلة حقيقية من الاختبارات الدولية</small><b>أسئلة TIMSS 1995 و 2003 للصف الرابع</b><p>١٨٦ سؤالًا منشورًا في الرياضيات والعلوم بترجمتها العربية، مقسّمة إلى مجموعات. اختر مجموعة وحلّها تفاعليًا.</p><span class="btn sun">اختر مجموعة وابدأ</span></span></a>
+    <a class="parentBand" href="#parents" style="text-decoration:none"><span class="ic">👨‍👩‍👧</span><span><b style="font-size:22px">ركن ولي الأمر</b><p>ما دراسة TIMSS؟ ما دورك؟ وكيف تدعم ابنك في البيت ويوم الاختبار؟</p></span><span class="btn sun">ادخل</span></a>
+  </div></div>
+</section>
+
+<!-- SUBJECT LIST -->
+<style>
+.pagehead{background:var(--blue);color:#fff;padding:clamp(22px,3.5vw,40px) 0}
+.pagehead h1{font-size:clamp(28px,4vw,44px)}.pagehead p{margin:6px 0 0;opacity:.9;max-width:44em}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;padding:24px 0 40px}
+.lcard{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;border-bottom-left-radius:6px;transition:transform .15s}
+.lcard:hover{transform:translateY(-3px);border-color:var(--blue)}
+.lnum{width:56px;height:56px;border-radius:18px;border-bottom-left-radius:4px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+.lcard b{font-size:18px;display:block;line-height:1.3}.lcard small{color:var(--soft);font-size:14px;display:block}
+.stars3{display:flex;gap:2px;margin-top:4px}.stars3 svg{width:18px;height:18px;fill:var(--line)}.stars3 svg.on{fill:var(--sun)}
+.area{font-size:15px;font-weight:600;color:var(--blue);margin:18px 0 -8px}
+</style>
+<section id="v-list" class="view hide">
+  <div class="pagehead"><div class="wrap"><h1 id="listTitle"></h1><p id="listSub"></p></div></div>
+  <div class="wrap" id="listBody"></div>
+</section>
+
+<!-- ENRICH -->
+<style>
+.enrHead{background:#16486b;color:#fff;padding:clamp(20px,3vw,36px) 0}
+.enrHead .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+.enrHead h1{font-size:clamp(26px,3.6vw,42px)}.enrHead img{width:100%;border-radius:18px;display:block;box-shadow:0 12px 30px #0005}
+.enrHead .tag{display:inline-block;background:#ffffff22;border-radius:99px;padding:4px 14px;font-size:15px;margin:10px 0}
+.pgno{font-size:13px;color:var(--blue);font-weight:600;background:var(--tint);border-radius:99px;padding:1px 9px;margin-inline-start:4px}
+@media(max-width:760px){.enrHead .wrap{grid-template-columns:1fr}}
+</style>
+<section id="v-enrich" class="view hide">
+  <div class="enrHead"><div class="wrap"><div><div style="opacity:.85">وزارة التعليم · الصف الرابع</div><h1>المادة الإثرائية الداعمة لتجويد تعلّم العلوم والرياضيات</h1><span class="tag">نحو تعلّم أعمق في العلوم والرياضيات</span><p style="margin:0;opacity:.92">كل أنشطة المادة الإثرائية وأسئلتها هنا بالترتيب نفسه وبالعناوين نفسها، بعد تحويلها إلى أسئلة تفاعلية تحلّها بنفسك. اختر الموضوع وابدأ.</p></div><img src="img/cover.jpg" alt="غلاف المادة الإثرائية"></div></div>
+  <div class="wrap" id="enrBody"></div>
+</section>
+
+<!-- TEACHER -->
+<style>
+.tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tbar input,.tbar select,.tin{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--tint);border-radius:16px;padding:12px 14px}.kpi b{display:block;font-size:28px;color:var(--blue);line-height:1.1}.kpi span{font-size:14px;color:var(--soft)}
+.ttab{width:100%;border-collapse:collapse;font-size:15px}.ttab th,.ttab td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:start}.ttab th{background:var(--blue);color:#fff;font-weight:600;position:sticky;top:0}
+.ttab td.n{text-align:center;font-variant-numeric:tabular-nums}.ttab tr.s{cursor:pointer}.ttab tr.s:hover td{background:var(--tint)}
+.ttab tr.det td{background:var(--bg);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.ccard{border:2px dashed var(--blue);border-radius:16px;padding:12px;text-align:center;background:#fff;color:#0d2a3f}.ccard b{display:block;font-size:30px;letter-spacing:4px;color:#0077BE}
+@media print{.top,footer,.noprint,.pagehead{display:none!important}body{background:#fff}.card{border:0}}
+</style>
+<section id="v-teacher" class="view hide">
+  <div class="pagehead"><div class="wrap"><h1>صفحة المعلمة</h1><p>نتائج الطلبة: النجوم وعدد الإجابات الصحيحة في كل موضوع، والأرقام السرية.</p></div></div>
+  <div class="wrap prose" id="tBody"></div>
+</section>
+
+<!-- LESSON -->
+<style>
+.lhead{background:var(--blue);color:#fff;padding:20px 0 26px}
+.crumb{color:#fff;opacity:.85;text-decoration:none;font-size:15px}
+.lhead h1{font-size:clamp(26px,3.6vw,40px);margin-top:4px}
+.ideaGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:-14px}
+.idea h2{font-size:22px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.idea ul{margin:0;padding-inline-start:20px}.idea li{margin-bottom:8px}
+.ideaPic img{width:100%;border-radius:18px;display:block;background:#fff}
+.ptab{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px;text-align:center}
+.ptab th,.ptab td{border:1px solid var(--line);padding:8px 4px}.ptab th{background:var(--tint)}
+.startRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 40px}
+@media(max-width:760px){.ideaGrid{grid-template-columns:1fr}}
+</style>
+<section id="v-lesson" class="view hide">
+  <div class="lhead"><div class="wrap"><a class="crumb" id="lCrumb" href="#science"></a><h1 id="lTitle"></h1><div id="lSub" style="opacity:.9"></div></div></div>
+  <div class="wrap">
+    <div id="lIdea"></div>
+    <div id="quiz"></div>
+  </div>
+</section>
+
+<!-- QUIZ UI -->
+<style>
+.qbox{max-width:900px;margin:22px auto 40px}
+.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;flex:1}.dots i{width:14px;height:14px;border-radius:5px;background:var(--line)}
+.dots i.cur{background:var(--blue);transform:scale(1.25)}.dots i.ok{background:var(--ok)}.dots i.half{background:var(--sun)}.dots i.no{background:var(--bad)}.dots i.done{background:var(--soft)}
+.dom{font-size:13px;font-weight:600;border-radius:99px;padding:4px 12px;background:var(--tint);color:var(--blue)}
+.timer{font-weight:600;font-variant-numeric:tabular-nums}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(16px,3vw,30px);border-bottom-left-radius:8px}
+.qtext{font-size:clamp(19px,2.3vw,23px);font-weight:600;line-height:1.55;display:flex;gap:10px;align-items:flex-start}
+.qtext .say{flex:none;border:0;background:var(--tint);border-radius:12px;width:44px;height:44px;font-size:20px}
+.hl{color:var(--blue);background:#ffb81c55;border-radius:4px;padding:0 3px}
+.pz{direction:ltr;display:flex;gap:6px;justify-content:center;align-items:center;margin:14px 0;flex-wrap:wrap}.pz span{width:46px;height:46px;border:2px solid var(--blue);border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--tint)}.pz b{font-size:24px;margin:0 4px}
+.ltrline{direction:rtl;display:inline-block;background:var(--tint);border-radius:10px;padding:2px 10px;margin:4px 0}
+.qimg{display:block;max-width:100%;max-height:300px;margin:14px auto 4px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.qtab{border-collapse:collapse;margin:14px auto;font-size:16px;text-align:center;max-width:100%}
+.qtab th,.qtab td{border:1px solid var(--line);padding:7px 12px}.qtab th{background:var(--blue);color:#fff;font-weight:600}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts.txt{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opts.pics{grid-template-columns:repeat(auto-fit,minmax(min(46%,170px),1fr))}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px 14px;min-height:60px;font-size:17px;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--blue)}.opt:active{transform:scale(.97)}
+.opt .let{flex:none;width:34px;height:34px;border-radius:11px;background:var(--tint);display:grid;place-items:center;font-weight:700;color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:var(--tint)}.opt.sel .let{background:var(--blue);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .let{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.pic{flex-direction:column;padding:8px;gap:6px;align-items:stretch;text-align:center}
+.opt.pic img{width:100%;aspect-ratio:1.15;object-fit:contain;background:#fff;border-radius:12px}
+.opt.pic .let{position:absolute;margin:4px}.opt.pic{position:relative}
+.opt.big{justify-content:center;font-size:40px;font-weight:700;font-family:Arial,sans-serif}
+.opt svg.shape{width:100%;height:96px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round}
+.mrow{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.mrow .lbl{font-weight:600}.mrow .lbl.ltr{direction:rtl;font-size:20px}
+.mrow img{width:100%;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg button{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:6px 12px;font-size:15px}
+.tg button.big{font-size:24px;min-width:56px;font-family:Arial,sans-serif}
+.tg button.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.mrow.right .tg button.sel{background:var(--ok);border-color:var(--ok)}.mrow.wrong .tg button.sel{background:var(--bad);border-color:var(--bad)}
+.mrow .fix{color:var(--ok);font-weight:600;font-size:15px}
+.seq{display:flex;flex-wrap:wrap;gap:8px;min-height:72px;padding:10px;border:2px dashed var(--blue);border-radius:18px;margin-top:14px;align-items:center}
+.seq .ph{color:var(--soft);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.oc{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;min-height:52px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.oc img{width:88px;height:76px;object-fit:contain;background:#fff;border-radius:8px}
+.oc.pic{flex-direction:column;padding:6px;font-size:14px}
+.seq .oc{border-color:var(--blue)}.seq .oc .n{background:var(--blue);color:#fff;border-radius:8px;width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.seq.right{border-color:var(--ok);background:var(--okbg)}.seq.wrong{border-color:var(--bad);background:var(--badbg)}
+.nums{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;direction:rtl}
+.nums input{width:104px;min-height:52px;border:2px solid var(--line);border-radius:14px;text-align:center;font-size:20px;background:var(--bg);font-variant-numeric:tabular-nums}
+.nums input.right{border-color:var(--ok);background:var(--okbg)}.nums input.wrong{border-color:var(--bad);background:var(--badbg)}
+.nums label{display:flex;align-items:center;gap:6px;font-weight:600}
+.fb{margin-top:16px;border-radius:18px;padding:14px 16px;font-size:17px;display:flex;gap:12px;align-items:flex-start}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}.fb.try{background:#ffb81c30}
+.fb .big{font-size:28px;line-height:1}
+.qact{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.pop{animation:pp .5s}@keyframes pp{50%{transform:scale(1.04)}}
+.confetti{position:fixed;pointer-events:none;z-index:50;font-size:26px;animation:fl 1.1s ease-out forwards}@keyframes fl{to{transform:translateY(-160px) rotate(40deg);opacity:0}}
+.result{text-align:center}.result h2{font-size:clamp(26px,3.5vw,38px)}
+.bigstars{display:flex;justify-content:center;gap:8px;margin:14px 0}.bigstars svg{width:64px;height:64px;fill:var(--line)}.bigstars svg.on{fill:var(--sun);animation:pp .6s}
+.review{text-align:start;margin-top:20px;display:grid;gap:8px}
+.review div{border-radius:14px;padding:10px 14px;background:var(--bg);border-inline-start:5px solid var(--line);font-size:15px}
+.review div.ok{border-color:var(--ok)}.review div.no{border-color:var(--bad)}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}.opts.txt{grid-template-columns:1fr}}
+</style>
+
+<!-- TEST -->
+<section id="v-test" class="view hide">
+  <div class="pagehead"><div class="wrap"><h1>الاختبار التجريبي</h1><p>أسئلة مختلطة من الدروس كلها بأسلوب TIMSS. لا يظهر التصحيح إلا في النهاية، تمامًا كالاختبار الحقيقي.</p></div></div>
+  <div class="wrap"><div id="testSetup" class="qbox"><div class="card">
+    <h2 style="font-size:22px;margin-bottom:12px">اختر نوع الاختبار</h2>
+    <div class="tg" id="tSubj"><button data-v="math">الرياضيات</button><button data-v="science">العلوم</button><button data-v="mix" class="sel">مختلط</button></div>
+    <h2 style="font-size:18px;margin:18px 0 10px">عدد الأسئلة</h2>
+    <div class="tg" id="tCount"><button data-v="10" class="sel">١٠</button><button data-v="15">١٥</button><button data-v="20">٢٠</button></div>
+    <p style="color:var(--soft);margin:16px 0">سيظهر مؤقّت يحسب وقتك. اقرأ كل سؤال بهدوء، وانظر إلى الصورة والجدول قبل أن تجيب.</p>
+    <button class="btn" id="tStart">ابدأ الاختبار</button>
+  </div></div><div id="testRun"></div></div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.prose{padding:26px 0 44px;display:grid;gap:16px}
+.prose h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.prose p{margin:0 0 8px;max-width:70ch}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.feat{background:var(--tint);border-radius:18px;padding:14px 16px;border-bottom-left-radius:4px}
+.feat b{display:block;font-size:17px;color:var(--blue)}.feat span{font-size:15px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--blue);color:#fff;font-weight:700;margin-inline-end:8px}
+.lst{margin:0;padding-inline-start:20px}.lst li{margin-bottom:6px}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--blue)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.gal button,.shot{border:0;padding:0;background:none;border-radius:18px;overflow:hidden;cursor:zoom-in}.gal img,.shot img{width:100%;display:block;border-radius:18px;transition:transform .2s}.gal button:hover img{transform:scale(1.03)}.shot{padding:10px;background:var(--card)}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lb{position:fixed;inset:0;background:#000c;z-index:60;display:grid;place-items:center;padding:16px;cursor:zoom-out}.lb img{max-width:100%;max-height:92vh;border-radius:14px}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+details.faq summary{font-weight:600;cursor:pointer;min-height:32px}
+</style>
+<section id="v-about" class="view hide">
+  <div class="pagehead"><div class="wrap"><h1>ما دراسة TIMSS؟</h1><p>الدراسة الدولية للاتجاهات في الرياضيات والعلوم — للصفين الرابع والثامن.</p></div></div>
+  <div class="wrap prose">
+    <div class="card"><h2>باختصار</h2>
+      <p>TIMSS دراسة دولية تقيس مستوى تحصيل الطلبة في <b>الرياضيات والعلوم</b> في الصفين الرابع والثامن، وتُجرى مرة كل أربع سنوات منذ عام ١٩٩٥، وتنظمها الرابطة الدولية لتقييم التحصيل التربوي (IEA).</p>
+      <p>دورة <b>TIMSS 2027</b> هي الدورة التاسعة، وتشارك فيها سلطنة عُمان ضمن ٧١ نظامًا تعليميًا حول العالم، وهي <b>رقمية بالكامل</b>: يجيب الطالب على الحاسوب.</p>
+      <p>تقيس الدراسة <b>الفهم والتطبيق والتفكير</b>، لا الحفظ فقط.</p>
+    </div>
+    <div class="g2"><button class="card shot" data-big="img/pg_what.jpg"><img src="img/pg_what.jpg" alt="ما هي دراسة TIMSS وأهدافها"></button><button class="card shot" data-big="img/pg_covers.jpg"><img src="img/pg_covers.jpg" alt="ماذا تشمل الدراسة وأدواتها"></button></div>
+    <div class="card"><h2>أهداف الدراسة</h2><div class="g4">
+      <div class="feat"><b><span class="num">١</span>تحديد المستوى</b><span>قياس تحصيل الطلبة في الرياضيات والعلوم ومقارنته بالدول الأخرى.</span></div>
+      <div class="feat"><b><span class="num">٢</span>متابعة التغيّر</b><span>رصد التغيرات في التحصيل عبر الزمن.</span></div>
+      <div class="feat"><b><span class="num">٣</span>تطوير المناهج</b><span>توفير بيانات تساعد في تطوير المناهج والبرامج التعليمية.</span></div>
+      <div class="feat"><b><span class="num">٤</span>معرفة الاتجاهات</b><span>التعرف على اتجاهات الطلبة نحو تعلم الرياضيات والعلوم.</span></div>
+    </div></div>
+    <div class="g2">
+      <div class="card"><h2>ماذا تشمل في الرياضيات؟</h2><ul class="lst"><li>الأعداد والعمليات</li><li>القياس والهندسة</li><li>البيانات وتمثيلها</li></ul></div>
+      <div class="card"><h2>ماذا تشمل في العلوم؟</h2><ul class="lst"><li>الكائنات الحية وصحتها ودورات حياتها</li><li>المواد وخصائصها والطاقة وتحولاتها</li><li>الأرض والبيئة والفضاء والنظام الشمسي</li></ul></div>
+    </div>
+    <div class="card"><h2>ثلاثة أنواع من التفكير</h2><p>كل سؤال في المنصة يحمل وسمًا يبيّن نوعه، كما في الدراسة:</p><div class="g4">
+      <div class="feat"><b>معرفة</b><span>تذكّر الحقائق والمفاهيم والتعرّف عليها.</span></div>
+      <div class="feat"><b>تطبيق</b><span>استخدام ما تعلمته لحل مسألة أو تفسير شكل أو جدول.</span></div>
+      <div class="feat"><b>استدلال</b><span>التفكير في مواقف جديدة، والاستنتاج، وتبرير الإجابة بالدليل.</span></div>
+    </div></div>
+    <div class="card"><h2>أدوات الدراسة</h2><div class="g4">
+      <div class="feat"><b>اختبار تحصيل الطلبة</b><span>أسئلة في الرياضيات والعلوم لقياس المعرفة والفهم والتطبيق.</span></div>
+      <div class="feat"><b>استبيان المعلم</b><span>يجمع معلومات عن أساليب التدريس وبيئة التعلم.</span></div>
+      <div class="feat"><b>استبيان ولي الأمر</b><span>للتعرّف على بيئة الطالب ودعمه في المنزل.</span></div>
+    </div></div>
+    <div class="card"><h2>شكل الأسئلة الجديد</h2>
+      <p>تضم TIMSS 2027 أنماطًا تفاعلية إلى جانب الاختيار من متعدد: القوائم المنسدلة، والسحب والإفلات، والرسم الحر، وإنشاء الرسوم البيانية والمخططات على الشاشة، والأسئلة ذات الإجابات المفتوحة. ولهذا تتدرّب في هذه المنصة على الترتيب والتوصيل وكتابة الأرقام، لا على الاختيار وحده.</p>
+      <p class="src">المصادر: دليل ولي الأمر ومطوية الدراسة الدولية الصادرة عن وزارة التعليم، و<a href="https://www.iea.nl/studies/iea/timss/timss2027">موقع IEA عن TIMSS 2027</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARENTS -->
+<section id="v-parents" class="view hide">
+  <div class="pagehead"><div class="wrap"><h1>ركن ولي الأمر</h1><p>معًا نحو تعلّم أفضل لأبنائنا. شراكتك في التعليم تصنع فرقًا كبيرًا.</p></div></div>
+  <div class="wrap prose">
+    <div class="card"><h2>دليل ولي الأمر المصوّر</h2><p class="src" style="margin-bottom:12px">اضغط على أي صورة لتكبيرها.</p><div class="gal">
+      <button data-big="img/pg_cover.jpg"><img src="img/pg_cover.jpg" alt="غلاف دليل ولي الأمر للدراسة الدولية TIMSS"></button>
+      <button data-big="img/pg_what.jpg"><img src="img/pg_what.jpg" alt="ما هي دراسة TIMSS وأهدافها"></button>
+      <button data-big="img/pg_covers.jpg"><img src="img/pg_covers.jpg" alt="ماذا تشمل الدراسة وأدواتها"></button>
+      <button data-big="img/pg_role.jpg"><img src="img/pg_role.jpg" alt="دور ولي الأمر في دعم ابنه"></button>
+    </div></div>
+    <div class="card"><h2>ما المطلوب من ابني؟</h2>
+      <p>TIMSS ليست امتحانًا مدرسيًا لابنك. تُختار عيّنة من المدارس والفصول، ولا تُستخدم النتائج للحكم على الطالب بمفرده، بل لمعرفة مستوى التعليم في السلطنة وتطويره. ومع ذلك فإن استعداد ابنك وثقته بنفسه يرفعان اسم عُمان عاليًا.</p>
+      <p>تشمل الدراسة <b>استبيانًا لولي الأمر</b> عن بيئة التعلم في البيت. إذا وصلك، فأجب عنه بدقة وصدق، فهو جزء مهم من الدراسة.</p>
+    </div>
+    <div class="card"><h2>دورك في دعم ابنك</h2><div class="g4">
+      <div class="feat"><b>🏠 بيئة مناسبة للتعلم</b><span>مكان هادئ ومنظم للمذاكرة، بعيد عن المشتتات.</span></div>
+      <div class="feat"><b>💬 التشجيع المستمر</b><span>تحدّث معه بإيجابية عن أهمية المشاركة في TIMSS.</span></div>
+      <div class="feat"><b>📖 ربط التعلم بالحياة</b><span>ناقش الظواهر العلمية ومواقف الرياضيات في الحياة اليومية.</span></div>
+      <div class="feat"><b>⏰ متابعة يومية</b><span>اطّلع على ما يتعلمه وساعده عند الحاجة.</span></div>
+      <div class="feat"><b>⭐ تعزيز الثقة</b><span>أكّد قدرته، وأظهر ثقتك بجهوده دائمًا.</span></div>
+      <div class="feat"><b>👥 التواصل مع المدرسة</b><span>تابع الإرشادات والتوجيهات الصادرة بشأن الدراسة.</span></div>
+    </div></div>
+    <div class="g2">
+      <div class="card"><h2>أفكار سريعة في البيت</h2><ul class="lst">
+        <li><b>في المطبخ:</b> قيسوا المكونات، وقارنوا الكميات، ولاحظوا ذوبان السكر في الماء الدافئ والبارد.</li>
+        <li><b>في التسوّق:</b> احسبوا المجموع والباقي، وقدّروا السعر قبل الدفع.</li>
+        <li><b>في الحديقة:</b> ازرعوا بذرة فاصوليا وراقبوا مراحل نموها.</li>
+        <li><b>مع الطقس:</b> سجّلوا درجة الحرارة أسبوعًا في جدول وارسموها بيانيًا.</li>
+        <li><b>اسأل «لماذا؟»:</b> اطلب من ابنك أن يشرح كيف وصل إلى إجابته بصوت مسموع.</li>
+        <li><b>القراءة:</b> الفهم القرائي مهم جدًا؛ كثير من الأسئلة قصص قصيرة وجداول.</li>
+      </ul></div>
+      <div class="card"><h2>كيف تستخدم المنصة مع ابنك؟</h2><ul class="lst">
+        <li>١٥–٢٠ دقيقة يوميًا تكفي: درس واحد أو جزء منه.</li>
+        <li>دعه يقرأ «الفكرة» أولًا ثم يحل الأنشطة بنفسه.</li>
+        <li>إذا أخطأ، اقرأ معه التفسير الذي يظهر بعد الإجابة، فالخطأ فرصة للتعلم.</li>
+        <li>جرّب الاختبار التجريبي كل أسبوع وتابع النجوم في صفحة «إنجازاتي».</li>
+        <li>تدرّب معه على استخدام الحاسوب: الكتابة والسحب والنقر، لأن الاختبار رقمي.</li>
+      </ul></div>
+    </div>
+    <div class="card"><h2>نصائح قبل يوم الاختبار وفيه</h2><div class="g4">
+      <div class="feat"><b>😴 نوم كافٍ</b><span>نوم مبكر في الليلة السابقة.</span></div>
+      <div class="feat"><b>🍳 فطور صحي</b><span>وجبة متوازنة قبل الذهاب إلى المدرسة.</span></div>
+      <div class="feat"><b>😊 هدوء بلا قلق</b><span>طمئنه أن المهم أن يبذل أفضل ما عنده.</span></div>
+      <div class="feat"><b>🔍 اقرأ بتمهّل</b><span>ذكّره أن يقرأ السؤال كاملًا وينظر إلى الصور والجداول.</span></div>
+      <div class="feat"><b>✍️ لا تترك سؤالًا</b><span>إن لم يعرف الإجابة يفكر ويختار الأقرب، ثم يكمل.</span></div>
+      <div class="feat"><b>⏱️ الوقت</b><span>لا يقف طويلًا عند سؤال واحد.</span></div>
+    </div></div>
+    <div class="card"><h2>أسئلة شائعة</h2><div style="display:grid;gap:8px">
+      <details class="faq"><summary>هل سيشارك ابني بالتأكيد؟</summary><p>لا. تختار الدراسة عيّنة من المدارس والفصول بطريقة علمية، والمدرسة تبلغكم بالتفاصيل الرسمية.</p></details>
+      <details class="faq"><summary>هل تؤثر نتيجة TIMSS في درجات ابني المدرسية؟</summary><p>لا تُستخدم نتائج TIMSS لتقييم الطالب بمفرده؛ فهي تقيس مستوى النظام التعليمي كله.</p></details>
+      <details class="faq"><summary>متى يكون الاختبار؟</summary><p>تُطبق الدراسة في عام ٢٠٢٧، ويصلكم الموعد الرسمي من إدارة المدرسة ووزارة التعليم.</p></details>
+      <details class="faq"><summary>هل يحتاج ابني إلى دروس خصوصية؟</summary><p>الهدف ليس التدريب على نمط الاختبار، بل تعميق الفهم. الممارسة اليومية القصيرة والحوار والربط بالحياة أنفع.</p></details>
+    </div></div>
+  </div>
+</section>
+
+<!-- WORDS -->
+<section id="v-words" class="view hide">
+  <div class="pagehead"><div class="wrap"><h1>المفردات التفاعلية</h1><p>اضغط على البطاقة لترى المعنى. هذه كلمات تتكرر في أسئلة TIMSS.</p></div></div>
+  <div class="wrap prose"><div class="tg" id="wTabs"><button data-v="math" class="sel">مفردات الرياضيات</button><button data-v="science">مفردات العلوم</button></div><div class="g4" id="wList"></div></div>
+</section>
+<style>
+.wc{border:0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;border-bottom-left-radius:6px;min-height:130px;padding:14px;display:grid;place-items:center;font-size:21px;font-weight:700;color:var(--blue)}
+.wc.open{background:var(--blue);color:#fff;font-size:16px;font-weight:500}
+</style>
+
+<!-- ME -->
+<section id="v-me" class="view hide">
+  <div class="pagehead"><div class="wrap"><h1>إنجازاتي</h1><p id="meSub"></p></div></div>
+  <div class="wrap prose" id="meBody"></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--deep);color:#d9ecf8;padding:26px 0 34px;font-size:14px}
+footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:#fff}
+</style>
+<footer><div class="wrap">
+  <div><b>مدرسة القبس للصفوف (١–٤)</b><br>المحتوى من «المادة الإثرائية الداعمة لتجويد تعلّم العلوم والرياضيات – الصف الرابع»، وزارة التعليم.</div>
+  <div><a href="#teacher" style="color:#fff">🔒 صفحة المعلمة</a><br>مديرة المدرسة: أ. منى سعيد المدسم الكثيري<br>تجميع وإعداد: معلم أول مجال ثاني: أ. إيمان عبيدون<br>#نفكر_نتعلم_نرتقي · #معلم_يلهم_التفكير</div>
+</div></footer>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="rel.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const AR='٠١٢٣٤٥٦٧٨٩';
+const toAr=n=>String(n).replace(/\d/g,d=>AR[d]);
+const toEn=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.').replace(/[,\s٬،]/g,'');
+const LET=['أ','ب','ج','د','هـ','و'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.9 1.6 7.1L12 17.7 5.6 21.3l1.6-7.1L1.8 9.3 9 8.6z"/></svg>';
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- storage (one device, several students) ---------- */
+const KEY='qabas-timss4-v1';
+let DB={cur:'',users:{},snd:true,queue:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.users)DB=Object.assign(DB,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+if(!DB.queue)DB.queue=[];
+const GUEST={name:'ضيف',cls:'',code:'',lessons:{},tests:[],guest:true};
+const isGuest=()=>!DB.cur||DB.cur==='__guest'||!DB.users[DB.cur]||!DB.users[DB.cur].code;
+const me=()=>isGuest()?GUEST:DB.users[DB.cur];
+/* ---------- Google Sheet sync ---------- */
+const URL_=(typeof SCRIPT_URL!=='undefined'&&/^https:\/\/script\.google\.com\//.test(SCRIPT_URL))?SCRIPT_URL:'';
+const api=async p=>{const r=await fetch(URL_,{method:'POST',body:JSON.stringify(p)});if(!r.ok)throw new Error('net');return r.json()};
+let flushing=false;
+async function flush(){if(!URL_||flushing||!DB.queue.length)return;flushing=true;
+  try{while(DB.queue.length){const p=DB.queue[0];let r;try{r=await api(p)}catch(e){break}
+    DB.queue.shift();save()}}finally{flushing=false}}
+const push=p=>{if(!URL_)return;DB.queue.push(p);save();flush()};
+window.addEventListener('online',flush);
+const lessonStars=id=>(me().lessons[id]||{}).stars||0;
+const totalStars=()=>Object.values(me().lessons).reduce((a,l)=>a+(l.stars||0),0);
+const refreshTop=()=>{$('#starCount').textContent=toAr(totalStars());$('#sndBtn').textContent=DB.snd?'🔊':'🔇'};
+
+/* ---------- sound ---------- */
+let ac=null;
+const tone=(fs,d=.12,type='sine')=>{if(!DB.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;fs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8})}catch(e){}};
+const sOk=()=>tone([523,659,784,1047],.13),sNo=()=>tone([300,220],.18,'triangle'),sTap=()=>tone([660],.05);
+const confetti=()=>{for(let i=0;i<10;i++){const e=document.createElement('span');e.className='confetti';e.textContent=['⭐','✨','🎉','🌟'][i%4];e.style.left=(20+Math.random()*60)+'vw';e.style.top=(45+Math.random()*25)+'vh';e.style.animationDelay=(Math.random()*.2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}};
+const canSay='speechSynthesis' in window;
+let arVoice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));const pref=['Google','Majed','Maged','Hamed','Naayf','Zariyah','Microsoft','Laila','Tarik'];
+  arVoice=v.sort((a,b)=>{const ia=pref.findIndex(p=>a.name.includes(p)),ib=pref.findIndex(p=>b.name.includes(p));return (ia<0?99:ia)-(ib<0?99:ib)})[0]||null}catch(e){}};
+if(canSay){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+const speakable=h=>{const d=document.createElement('div');d.innerHTML=String(h).replace(/<br\s*\/?>/g,'، ');let t=d.textContent;
+  return t.replace(/×/g,' ضرب ').replace(/÷/g,' قسمة ').replace(/≈/g,' تقريبًا ').replace(/=/g,' يساوي ').replace(/←/g,'، ثم ').replace(/</g,' أصغر من ').replace(/>/g,' أكبر من ')
+   .replace(/[٪%]/g,' بالمئة').replace(/°/g,' درجة').replace(/\.{3,}|…+/g,' فراغ ').replace(/[|○]/g,'، ').replace(/[()«»"]/g,' ').replace(/\s+/g,' ').trim()};
+let speaking=false;
+const toast=t=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0d2a3f;color:#fff;padding:12px 18px;border-radius:14px;z-index:70;max-width:92vw;font-size:15px';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)};
+const say=t=>{try{if(speaking){speechSynthesis.cancel();speaking=false;return}
+  const u=new SpeechSynthesisUtterance(speakable(t));u.lang=arVoice?arVoice.lang:'ar-SA';if(arVoice)u.voice=arVoice;u.rate=.85;u.pitch=1;
+  u.onend=u.onerror=()=>{speaking=false};speaking=true;speechSynthesis.cancel();speechSynthesis.speak(u);
+  if(!arVoice&&!say.warned){say.warned=1;setTimeout(()=>{if(!speechSynthesis.speaking)toast('لم يُعثر على صوت عربي في هذا الجهاز. فعّل «اللغة العربية» في إعدادات تحويل النص إلى كلام.')},1200)}}catch(e){}};
+const readQ=q=>{if(q.say)return q.say;let t=q.q;
+  if(q.opts&&(q.t==='mcq'||q.t==='multi')&&!q.big){t+='. الخيارات: '+q.opts.map((o,k)=>LET[k]+'، '+(typeof o==='object'?o.label:o)).join('. ')}
+  if(q.t==='order')t+='. رتّب: '+q.items.map(x=>typeof x==='object'?'':x).filter(Boolean).join('، ');
+  if(q.t==='match')t+='. '+q.rows.map(r=>typeof r[0]==='object'?r[0].label:r[0]).join('، ');
+  return t};
+
+
+/* ---------- figures ---------- */
+const SH={
+ rect:'<rect x="30" y="18" width="100" height="60"/>',tri:'<path d="M80 14L134 82H26z"/>',circle:'<circle cx="80" cy="48" r="36"/>',kite:'<path d="M80 10l36 34-36 44-36-44z"/>',
+ par:'<path d="M30 30h100M30 66h100"/>',perp:'<path d="M80 12v76M34 50h92"/><path d="M80 40h10v10" stroke-width="2"/>',cross:'<path d="M36 20l88 60M36 80l88-60"/>',sep:'<path d="M30 30l40 50M90 20l40 30"/>',
+ a40:'<path d="M40 80h90M40 80l70-58"/>',a90:'<path d="M50 84h80M50 84V14"/><path d="M50 72h12v12" stroke-width="2"/>',a130:'<path d="M70 80h70M70 80L22 24"/>',a60:'<path d="M40 80h90M40 80l45-68"/>'};
+const shape=k=>`<svg class="shape" viewBox="0 0 160 96">${SH[k]}</svg>`;
+const bars=d=>{const m=Math.max(...d.map(x=>x[1]));return `<div style="margin:14px auto;max-width:520px;display:grid;gap:8px">${d.map(([n,v])=>`<div style="display:grid;grid-template-columns:70px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:15px"><span>${n}</span><span style="background:var(--tint);border-radius:8px;height:26px;overflow:hidden"><i style="display:block;height:100%;width:${v/m*100}%;background:var(--blue);border-radius:8px"></i></span><b>${toAr(v)}</b></div>`).join('')}<div style="font-size:13px;color:var(--soft);text-align:center">عدد الطلبة</div></div>`};
+const dots=([b,y])=>`<div style="display:grid;grid-template-columns:repeat(5,34px);gap:10px;justify-content:center;margin:16px auto;padding:14px;background:#fff;border-radius:16px;width:max-content">${Array.from({length:b+y},(_,i)=>`<i style="width:34px;height:34px;border-radius:50%;border:2px solid #2d5f86;background:${i<b?'#5d9cd0':'#d9b45f'}"></i>`).join('')}</div>`;
+const tbl=t=>`<div style="overflow-x:auto"><table class="qtab"><tr>${t[0].map(c=>`<th>${c}</th>`).join('')}</tr>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const gridT=g=>`<table class="qtab" style="font-size:20px">${g.map((r,i)=>`<tr>${r.map((c,j)=>i==0||j==0?`<th>${c}</th>`:`<td${c=='؟'?' style="background:#ffb81c55;font-weight:700"':''}>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+
+/* ---------- quiz runner ---------- */
+function Runner(host,qs,opt){
+  // opt: {mode:'learn'|'test', title, onDone(score,total,log)}
+  let i=0,tries=0,score=0,log=[],state=null,t0=Date.now(),tick=null;
+  const learn=opt.mode!=='test';
+  const optHTML=(q,o,k)=>{
+    if(typeof o==='object'&&o.img)return `<button class="opt pic" data-k="${k}"><span class="let">${LET[k]}</span><img src="${o.img}" alt="${esc(o.label)}">${o.cap===false?'':`<span>${o.label}</span>`}</button>`;
+    if(q.svgOpts)return `<button class="opt pic" data-k="${k}"><span class="let">${LET[k]}</span>${shape(q.svgOpts[k])}${q.opts[k].length>1?`<span>${q.opts[k]}</span>`:''}</button>`;
+    if(q.big)return `<button class="opt big" data-k="${k}">${o}</button>`;
+    return `<button class="opt" data-k="${k}"><span class="let">${LET[k]}</span><span>${o}</span></button>`};
+  const itemHTML=(it,n)=>typeof it==='object'?`<button class="oc pic" data-n="${n}"><img src="${it.img}" alt="${esc(it.label)}"></button>`:`<button class="oc" data-n="${n}">${it}</button>`;
+  function body(q){
+    let h='';
+    if(q.img)h+=`<img class="qimg${q.say?' big':''}" src="${q.img}" alt="${q.say?esc(q.say.slice(0,200)):''}">`;
+    if(q.table)h+=tbl(q.table); if(q.grid)h+=gridT(q.grid); if(q.bars)h+=bars(q.bars); if(q.dots)h+=dots(q.dots);
+    if(q.t==='mcq'||q.t==='multi'){const pics=q.opts.some(o=>typeof o==='object')||q.svgOpts||q.big;
+      if(q.t==='multi')h+=`<div style="color:var(--soft);font-size:15px;margin-top:10px">اختر أكثر من إجابة.</div>`;
+      h+=`<div class="opts ${pics?'pics':'txt'}">${q.opts.map((o,k)=>optHTML(q,o,k)).join('')}</div>`}
+    if(q.t==='order'){h+=`<div class="seq" id="seq"><span class="ph">اضغط على العناصر بالترتيب الصحيح ← تظهر هنا</span></div><div class="pool" id="pool"></div>`}
+    if(q.t==='match'){h+=`<div style="margin-top:12px">${q.rows.map((r,k)=>`<div class="mrow" data-r="${k}"><div class="lbl ${q.ltr?'ltr':''}">${typeof r[0]==='object'?`<img src="${r[0].img}" alt="${esc(r[0].label)}">`:r[0]}</div><div><div class="tg">${q.targets.map((t,j)=>`<button data-t="${j}" class="${q.ltr?'big':''}">${esc(t)}</button>`).join('')}</div><div class="fix"></div></div></div>`).join('')}</div>`}
+    if(q.t==='num'){h+=`<div class="nums">${q.fields.map((f,k)=>{const o=typeof f==='object'?f:{a:f};return (k&&q.join?`<b style="font-size:22px">${q.join}</b>`:'')+`<label>${o.pre||''}<input inputmode="numeric" autocomplete="off" data-k="${k}" aria-label="الإجابة ${k+1}">${o.post||''}</label>`}).join('')}</div>`}
+    return h}
+  function bind(q){
+    const box=host.querySelector('.qcard');
+    if(q.t==='mcq')box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(state.locked)return;sTap();box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel','wrong'));b.classList.add('sel');state.v=+b.dataset.k});
+    if(q.t==='multi'){state.v=new Set();box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(state.locked)return;sTap();const k=+b.dataset.k;b.classList.remove('wrong');state.v.has(k)?(state.v.delete(k),b.classList.remove('sel')):(state.v.add(k),b.classList.add('sel'))})}
+    if(q.t==='order'){
+      let ord=shuffle(q.items.map((_,k)=>k));if(ord.every((v,k)=>v===k))ord.reverse();state.v=[];state.pool=ord;
+      const draw=()=>{const seq=box.querySelector('#seq'),pool=box.querySelector('#pool');seq.classList.remove('right','wrong');
+        seq.innerHTML=state.v.length?state.v.map((n,k)=>itemHTML(q.items[n],n).replace('>',`><span class="n">${toAr(k+1)}</span>`)).join('<b style="color:var(--blue)">←</b>'):'<span class="ph">اضغط على العناصر بالترتيب الصحيح، فتظهر هنا</span>';
+        pool.innerHTML=state.pool.filter(n=>!state.v.includes(n)).map(n=>itemHTML(q.items[n],n)).join('');
+        pool.querySelectorAll('.oc').forEach(b=>b.onclick=()=>{if(state.locked)return;sTap();state.v.push(+b.dataset.n);draw()});
+        seq.querySelectorAll('.oc').forEach(b=>b.onclick=()=>{if(state.locked)return;state.v=state.v.filter(n=>n!=+b.dataset.n);draw()})};
+      state.draw=draw;draw()}
+    if(q.t==='match'){state.v={};box.querySelectorAll('.mrow').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(state.locked)return;sTap();r.classList.remove('wrong');r.querySelector('.fix').textContent='';r.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');state.v[r.dataset.r]=+b.dataset.t}))}
+    if(q.t==='num'){box.querySelectorAll('input').forEach(inp=>inp.oninput=()=>inp.classList.remove('wrong'))}
+  }
+  function answered(q){
+    if(q.t==='mcq')return state.v!=null; if(q.t==='multi')return state.v.size>0; if(q.t==='order')return state.v.length===q.items.length;
+    if(q.t==='match')return Object.keys(state.v).length===q.rows.length;
+    if(q.t==='num')return [...host.querySelectorAll('.nums input')].every(x=>x.value.trim()!=='')}
+  function grade(q){
+    if(q.t==='mcq')return state.v===q.a;
+    if(q.t==='multi')return state.v.size===q.a.length&&q.a.every(k=>state.v.has(k));
+    if(q.t==='order')return state.v.every((n,k)=>n===k);
+    if(q.t==='match')return q.rows.every((r,k)=>q.targets[state.v[k]]===r[1]);
+    if(q.t==='num')return q.fields.every((f,k)=>+toEn(host.querySelectorAll('.nums input')[k].value)===(typeof f==='object'?f.a:f))}
+  function mark(q,reveal){
+    const box=host.querySelector('.qcard');
+    if(q.t==='mcq'||q.t==='multi'){const A=q.t==='mcq'?[q.a]:q.a;box.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k;if(b.classList.contains('sel')&&!A.includes(k))b.classList.add('wrong');if(reveal&&A.includes(k))b.classList.add('right')})}
+    if(q.t==='order'){const s=box.querySelector('#seq');const ok=grade(q);s.classList.add(ok?'right':'wrong');if(reveal&&!ok){s.insertAdjacentHTML('afterend',`<div class="fb ok" style="margin-top:8px"><span>الترتيب الصحيح: <b>${q.items.map(x=>typeof x==='object'?x.label:x).join(' ← ')}</b></span></div>`)}}
+    if(q.t==='match')box.querySelectorAll('.mrow').forEach(r=>{const k=r.dataset.r,ok=q.targets[state.v[k]]===q.rows[k][1];r.classList.toggle('right',ok);r.classList.toggle('wrong',!ok);if(reveal&&!ok)r.querySelector('.fix').textContent='✔ الصحيح: '+q.rows[k][1]});
+    if(q.t==='num')box.querySelectorAll('.nums input').forEach((inp,k)=>{const f=q.fields[k],a=typeof f==='object'?f.a:f,ok=+toEn(inp.value)===a;inp.classList.toggle('right',ok);inp.classList.toggle('wrong',!ok);if(reveal&&!ok){inp.value=toAr(a);inp.classList.add('right')}})}
+  function dotsHTML(){return qs.map((_,k)=>`<i class="${k===i?'cur':log[k]==null?'':learn?(log[k]===1?'ok':log[k]===.5?'half':'no'):'done'}"></i>`).join('')}
+  function show(){
+    const q=qs[i];state={v:null,locked:false};tries=0;
+    host.innerHTML=`<div class="qbox"><div class="qtop"><div class="dots">${dotsHTML()}</div>${learn?'':`<span class="timer" id="tmr"></span>`}<span class="dom">${q.dom||''}</span></div>
+      <div class="qcard pop"><div class="qtext">${canSay?'<button class="say" aria-label="اقرأ السؤال" title="اقرأ السؤال والخيارات">🔊</button>':''}<span>${toAr(i+1)}) ${q.q}</span></div>${body(q)}
+      <div id="fb"></div><div class="qact"><button class="btn" id="go">${learn?'تحقّق':(i<qs.length-1?'التالي':'إنهاء الاختبار')}</button></div></div></div>`;
+    bind(q);
+    const sb=host.querySelector('.say');if(sb)sb.onclick=()=>say(readQ(q));
+    host.querySelector('#go').onclick=()=>act(q);
+    if(!learn)updT();
+    host.querySelector('.qbox').scrollIntoView({block:'start',behavior:'smooth'});
+  }
+  function fb(cls,icon,html){host.querySelector('#fb').innerHTML=`<div class="fb ${cls}"><span class="big">${icon}</span><div>${html}</div></div>`}
+  function next(){i++;if(i<qs.length)show();else finish()}
+  function act(q){
+    const go=host.querySelector('#go');
+    if(state.locked){next();return}
+    if(!answered(q)){fb('try','✋','أجب عن السؤال أولًا.');return}
+    const ok=grade(q);
+    if(!learn){log[i]=ok?1:0;if(ok)score++;state.locked=true;next();return}
+    tries++;
+    if(ok){const pts=tries===1?1:.5;score+=pts;log[i]=pts;sOk();confetti();mark(q,true);state.locked=true;
+      fb('ok','🎉',`<b>${tries===1?['أحسنت!','رائع!','ممتاز!','إجابة صحيحة!'][i%4]:'صحيح، أحسنت المحاولة!'}</b><br>${q.why||''}`);go.textContent=i<qs.length-1?'السؤال التالي':'عرض النتيجة'}
+    else if(tries===1){sNo();mark(q,false);host.querySelector('.qcard').classList.remove('pop');void host.querySelector('.qcard').offsetWidth;host.querySelector('.qcard').classList.add('shake');
+      fb('try','💪','<b>اقتربت! حاول مرة أخرى.</b> اقرأ السؤال بتمهّل وانظر إلى الصورة أو الجدول.')}
+    else{sNo();log[i]=0;mark(q,true);state.locked=true;fb('no','💡',`<b>الإجابة الصحيحة ظاهرة باللون الأخضر.</b><br>${q.why||''}`);go.textContent=i<qs.length-1?'السؤال التالي':'عرض النتيجة'}
+    host.querySelector('.dots').innerHTML=dotsHTML()}
+  function updT(){const el=host.querySelector('#tmr');if(!el)return;const s=Math.floor((Date.now()-t0)/1000);el.textContent='⏱ '+toAr(String(Math.floor(s/60)).padStart(2,'0'))+':'+toAr(String(s%60).padStart(2,'0'))}
+  if(!learn)tick=setInterval(updT,1000);
+  function finish(){clearInterval(tick);const secs=Math.floor((Date.now()-t0)/1000);opt.onDone(score,qs.length,log,secs,i=>{i0(i)})}
+  const i0=k=>{};
+  show();
+  return {stop(){clearInterval(tick)}};
+}
+const starsFor=p=>p>=.9?3:p>=.7?2:p>=.5?1:0;
+const bigStars=n=>`<div class="bigstars">${[0,1,2].map(k=>STAR.replace('<svg',`<svg class="${k<n?'on':''}" style="animation-delay:${k*.2}s"`)).join('')}</div>`;
+
+/* ---------- views ---------- */
+const ALL=[];for(const s in SUBJECTS)SUBJECTS[s].lessons.forEach((l,k)=>ALL.push({...l,subj:s,n:k+1}));
+let runner=null;
+function view(id){$$('.view').forEach(v=>v.classList.toggle('hide',v.id!=='v-'+id));window.scrollTo(0,0)}
+function navOn(h){$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h))}
+
+function renderList(s){
+  const S=SUBJECTS[s];$('#listTitle').textContent=S.title;
+  $('#listSub').textContent=s==='timss'?'أسئلة منشورة من اختبارات TIMSS 1995 و 2003 للصف الرابع، مع ترجمتها العربية. اختر عنوان المجموعة وحلّ أسئلتها.':s==='math'?'مخرجات TIMSS للصف الرابع – رياضيات: كل مخرج تعليمي بملخصه وأنشطته كما في المادة الإثرائية.':'مخرجات TIMSS للصف الرابع – علوم: الدروس والموضوعات حسب الإطار العام لـ TIMSS 2027، بأسئلتها وصورها من المادة الإثرائية.';
+  let h='',lastArea='';
+  S.lessons.forEach((l,k)=>{if(l.area&&l.area!==lastArea){h+=(lastArea?'</div>':'')+`<div class="area">${l.area}</div><div class="lessons">`;lastArea=l.area}
+    const st=lessonStars(l.id);
+    const c=`<a class="lcard" href="#lesson-${l.id}"><span class="lnum">${toAr(k+1)}</span><span><b>${l.title}</b><small>${l.sub} · ${toAr(l.qs.length)} سؤالًا</small><span class="stars3">${[0,1,2].map(j=>STAR.replace('<svg',`<svg class="${j<st?'on':''}"`)).join('')}</span></span></a>`;
+    h+=c});
+  if(!lastArea)h=`<div class="lessons">${h}</div>`;else h+='</div>';
+  $('#listBody').innerHTML=h}
+
+function renderLesson(id){
+  const L=ALL.find(l=>l.id===id);if(!L){location.hash='home';return}
+  $('#lCrumb').textContent='→ '+SUBJECTS[L.subj].title;$('#lCrumb').href='#'+L.subj;
+  $('#lTitle').textContent=L.title;$('#lSub').textContent=L.sub+(L.area?' · '+L.area:'');
+  let pic='';
+  if(L.hero)pic=`<img src="${L.hero}" alt="">`;
+  if(L.placeTable)pic=`<table class="ptab"><tr><th>المنزلة</th><th>مئات الآلاف</th><th>عشرات الآلاف</th><th>آحاد الآلاف</th><th>مئات</th><th>عشرات</th><th>آحاد</th></tr><tr><td>الرقم</td><td>٨</td><td>٩</td><td>٩</td><td>٦</td><td>٥</td><td>٣</td></tr><tr><td>القيمة</td><td>٨٠٠٠٠٠</td><td>٩٠٠٠٠</td><td>٩٠٠٠</td><td>٦٠٠</td><td>٥٠</td><td>٣</td></tr></table>`;
+  if(L.grid)pic=`<div class="card" style="text-align:center"><b>٣٤ × ٢٧ بطريقة الشبكة</b>${gridT([['×','٣٠','٤'],['٢٠','٦٠٠','٨٠'],['٧','٢١٠','٢٨']]).replace('؟','')}<div>٦٠٠ + ٨٠ + ٢١٠ + ٢٨ = <b>٩١٨</b></div></div>`;
+  if(L.lines)pic=`<div class="card"><div class="g4" style="grid-template-columns:repeat(3,minmax(0,1fr));text-align:center">${[['par','التوازي'],['perp','التعامد'],['a90','الزاوية القائمة']].map(([k,t])=>`<div>${shape(k).replace('class="shape"','class="shape" style="width:100%;height:80px;stroke:var(--blue);fill:none;stroke-width:3"')}<b>${t}</b></div>`).join('')}</div></div>`;
+  if(L.id==='m5')pic=`<img src="img/fishpie.jpg" alt="" style="max-width:260px;margin:auto">`;
+  const st=lessonStars(id),rec=me().lessons[id];
+  $('#lIdea').innerHTML=`<div class="ideaGrid" ${pic?'':'style="grid-template-columns:1fr"'}><div style="display:grid;gap:14px">${L.out?`<div class="card idea"><h2>🎯 المخرج التعليمي</h2><p style="margin:0">${L.out}</p></div>`:''}<div class="card idea"><h2>💡 ${L.out?'ملخص':'افهم الفكرة'}</h2><ul>${L.idea.map(x=>`<li>${x}</li>`).join('')}</ul></div>${L.myth?`<div class="card idea" style="border-color:var(--sun)"><h2>⚠️ انتبه للمفهوم الخاطئ</h2><p style="margin:0 0 6px">${L.myth[0]}</p><p style="margin:0"><b>${L.myth[1]}</b></p></div>`:''}</div><div class="ideaPic">${pic}</div></div>
+   <div class="startRow"><button class="btn sun" id="startQ">${L.act||'ابدأ الأنشطة'} (${toAr(L.qs.length)} سؤالًا)</button>${rec?`<span style="color:var(--soft)">أكثر إجابات صحيحة: ${toAr(rec.best)} من ${toAr(L.qs.length)} ${'⭐'.repeat(st)}</span>`:''}</div>`;
+  $('#quiz').innerHTML='';
+  $('#startQ').onclick=()=>{$('.startRow').classList.add('hide');startLesson(L,L.qs)}}
+function startLesson(L,qs){
+  runner=Runner($('#quiz'),qs,{mode:'learn',onDone:(sc,tot,log)=>{
+    const p=sc/tot,st=starsFor(p),u=me(),old=u.lessons[L.id]||{};
+    const right=log.filter(x=>x>0).length;
+    if(qs===L.qs){u.lessons[L.id]={best:Math.max(old.best||0,right),stars:Math.max(old.stars||0,st),total:qs.length,ts:Date.now()};
+      if(u.code)push({action:'save',code:u.code,lesson:L.id,title:L.title,subject:SUBJECTS[L.subj].title,correct:right,total:qs.length,stars:st})}
+    save();refreshTop();
+    const wrong=qs.filter((_,k)=>log[k]<1);
+    $('#quiz').innerHTML=`<div class="qbox"><div class="card result">${bigStars(st)}<h2>${['حاول مرة أخرى، أنت قادر!','بداية جيدة!','عمل رائع!','ممتاز! أنت بطل TIMSS!'][st]}</h2>
+      <p style="font-size:20px">إجاباتك الصحيحة: <b>${toAr(right)}</b> من <b>${toAr(tot)}</b>${right>sc?` <small style="color:var(--soft)">(${toAr(log.filter(x=>x===1).length)} منها من المحاولة الأولى)</small>`:''}</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${wrong.length?`<button class="btn" id="redo">أعد الأسئلة التي أخطأت فيها (${toAr(wrong.length)})</button>`:''}<button class="btn ghost" id="again">ابدأ الدرس من جديد</button><a class="btn ghost" style="text-decoration:none;display:grid;place-items:center" href="#${L.subj}">دروس ${SUBJECTS[L.subj].title}</a></div></div></div>`;
+    if(st>=2){sOk();confetti()}
+    const r=$('#redo');if(r)r.onclick=()=>startLesson(L,wrong);$('#again').onclick=()=>startLesson(L,L.qs);
+    $('#quiz').scrollIntoView({behavior:'smooth'})}})}
+
+/* test */
+let tSubj='mix',tCount=10;
+$$('#tSubj button').forEach(b=>b.onclick=()=>{$$('#tSubj button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');tSubj=b.dataset.v});
+$$('#tCount button').forEach(b=>b.onclick=()=>{$$('#tCount button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');tCount=+b.dataset.v});
+$('#tStart').onclick=()=>{
+  const pool=ALL.filter(l=>tSubj==='mix'||l.subj===tSubj).flatMap(l=>l.qs.map(q=>({...q,from:l.title})));
+  const qs=shuffle(pool).slice(0,tCount);
+  $('#testSetup').classList.add('hide');
+  runner=Runner($('#testRun'),qs,{mode:'test',onDone:(sc,tot,log,secs)=>{
+    const st=starsFor(sc/tot),u=me();u.tests.push({subj:tSubj,sc,tot,secs,ts:Date.now()});save();
+    if(u.code)push({action:'test',code:u.code,kind:({math:'الرياضيات',science:'العلوم',mix:'مختلط'})[tSubj],correct:sc,total:tot,secs});
+    const names={math:'الرياضيات',science:'العلوم',mix:'مختلط'};
+    $('#testRun').innerHTML=`<div class="qbox"><div class="card result">${bigStars(st)}<h2>انتهى الاختبار!</h2><p style="font-size:20px">نتيجتك: <b>${toAr(sc)}</b> من <b>${toAr(tot)}</b> · الوقت: ${toAr(Math.floor(secs/60))} دقيقة و${toAr(secs%60)} ثانية</p>
+      <div class="review">${qs.map((q,k)=>`<div class="${log[k]?'ok':'no'}">${log[k]?'✅':'❌'} <b>${toAr(k+1)}) ${q.q.replace(/<br>/g,' ')}</b><br><span style="color:var(--soft)">${q.from} · ${q.dom}</span>${log[k]?'':`<br>💡 ${q.why}`}</div>`).join('')}</div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap"><button class="btn" id="tAgain">اختبار جديد</button><a class="btn ghost" href="#me" style="text-decoration:none;display:grid;place-items:center">إنجازاتي</a></div></div></div>`;
+    if(st>=2){sOk();confetti()}
+    $('#tAgain').onclick=()=>{$('#testRun').innerHTML='';$('#testSetup').classList.remove('hide')};
+    $('#testRun').scrollIntoView({behavior:'smooth'})}})};
+
+/* words */
+const WORDS={math:[['القيمة المكانية','قيمة الرقم حسب منزلته في العدد؛ الرقم ٥ في ٥٠٠ قيمته خمسمائة.'],['الصيغة التحليلية','كتابة العدد مجموعًا لقيم أرقامه: ٣٤٥ = ٣٠٠ + ٤٠ + ٥.'],['تصاعديًا','من الأصغر إلى الأكبر.'],['تنازليًا','من الأكبر إلى الأصغر.'],['حاصل الضرب','ناتج عملية الضرب.'],['الباقي','ما يتبقى بعد القسمة حين لا تكون القسمة تامة.'],['العامل','عدد يقسم عددًا آخر دون باقٍ.'],['المضاعف','ناتج ضرب العدد في عدد كامل: مضاعفات ٣ هي ٣، ٦، ٩...'],['عدد زوجي','عدد ينقسم على ٢ دون باقٍ، آحاده ٠ أو ٢ أو ٤ أو ٦ أو ٨.'],['عدد فردي','عدد لا ينقسم على ٢، آحاده ١ أو ٣ أو ٥ أو ٧ أو ٩.'],['التقريب','استبدال العدد بأقرب عشرة أو مائة أو ألف.'],['التقدير','إيجاد ناتج قريب من الناتج الحقيقي بسرعة.'],['خطان متوازيان','لا يتقاطعان أبدًا، والمسافة بينهما ثابتة.'],['خطان متعامدان','يتقاطعان ويكوّنان زاوية قائمة.'],['الزاوية القائمة','زاوية قياسها ٩٠ درجة، كركن الكتاب.'],['الرسم البياني الخطي','رسم يوضح تغيّر قيمة مع الزمن بخط يصل بين النقاط.'],['المخطط الدائري','دائرة مقسّمة، كل جزء يمثل جزءًا من الكل.'],['المحور','الخط الأفقي أو الرأسي الذي تُكتب عليه القيم في الرسم البياني.']],
+science:[['الآلة البسيطة','أداة تسهّل العمل بتقليل القوة أو تغيير اتجاهها، مثل الرافعة والبكرة.'],['نقطة الارتكاز','النقطة التي ترتكز عليها الرافعة وتدور حولها.'],['المياه العذبة','مياه غير مالحة، في الأنهار والبحيرات والمياه الجوفية.'],['الحفريات','بقايا أو آثار كائنات حية قديمة محفوظة في الصخور أو الجليد.'],['الطقس','حالة الجو في مكان ووقت محددين.'],['المناخ','متوسطات الطقس في منطقة ما خلال مدة طويلة.'],['تغير فيزيائي','تغيّر لا تتكوّن فيه مادة جديدة، مثل انصهار الثلج.'],['تغير كيميائي','تغيّر تتكوّن فيه مادة جديدة، مثل الاحتراق والصدأ.'],['المخلوط','مادتان أو أكثر مختلطتان، ويمكن فصلهما.'],['الترشيح','فصل مادة صلبة لا تذوب عن سائل باستخدام ورقة ترشيح.'],['الذوبان','اختفاء المادة الصلبة في السائل وتكوين محلول.'],['محور الأرض','خط وهمي تدور الأرض حوله، وهو مائل.'],['مورد غير متجدد','مورد يحتاج زمنًا طويلًا جدًا ليتكوّن، مثل النفط والمعادن.'],['التلقيح','انتقال حبوب اللقاح بين الأزهار بمساعدة الحشرات أو الرياح.'],['الإنبات','بداية نمو البذرة: يخرج الجذر ثم الساق.'],['الشرنقة','مرحلة في دورة حياة الفراشة بين اليرقة والفراشة البالغة.'],['صفة وراثية','صفة تنتقل من الوالدين إلى الأبناء، مثل لون العينين.'],['النظام البيئي','مكان تعيش فيه كائنات حية وتتفاعل مع بيئتها.'],['المنتج','كائن يصنع غذاءه بنفسه، مثل النبات.'],['المفترس','كائن يصطاد كائنًا آخر ليأكله.'],['التنافس','حاجة كائنين أو أكثر إلى المورد نفسه حين لا يكفي الجميع.']]};
+function renderWords(k){$('#wList').innerHTML=WORDS[k].map(([w,d])=>`<button class="wc" data-w="${esc(w)}" data-d="${esc(d)}">${w}</button>`).join('');
+  $$('#wList .wc').forEach(b=>b.onclick=()=>{sTap();const o=b.classList.toggle('open');b.textContent=o?b.dataset.d:b.dataset.w;if(o&&canSay)say(b.dataset.w+'. '+b.dataset.d)})}
+$$('#wTabs button').forEach(b=>b.onclick=()=>{$$('#wTabs button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');renderWords(b.dataset.v)});
+
+/* me */
+function renderMe(){
+  const u=me(),name=u.name||DB.cur||'ضيف';$('#meSub').textContent='الطالب: '+name+(u.cls?' · الصف '+u.cls:'')+' · مجموع النجوم: '+toAr(totalStars())+' من '+toAr(ALL.length*3);
+  const done=ALL.filter(l=>u.lessons[l.id]);
+  const badges=[[done.length>=1,'🌱','أول درس'],[ALL.filter(l=>l.subj==='math').every(l=>u.lessons[l.id]),'🧮','بطل الرياضيات'],[ALL.filter(l=>l.subj==='science').every(l=>u.lessons[l.id]),'🔬','عالم صغير'],[u.tests.length>=1,'📝','أول اختبار'],[u.tests.some(t=>t.sc/t.tot>=.9),'🏆','٩٠٪ في اختبار'],[totalStars()>=30,'🌟','٣٠ نجمة']];
+  const users=Object.keys(DB.users).filter(k=>DB.users[k].code);
+  $('#meBody').innerHTML=`<div class="card"><h2>أوسمتي</h2><div class="g4" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${badges.map(([ok,i,t])=>`<div class="feat" style="text-align:center;opacity:${ok?1:.35}"><div style="font-size:38px">${i}</div><b>${t}</b></div>`).join('')}</div></div>
+   <div class="card"><h2>تقدّمي في الدروس</h2><div style="overflow-x:auto"><table class="qtab" style="width:100%;margin:0"><tr><th>الدرس</th><th>المادة</th><th>الإجابات الصحيحة</th><th>النجوم</th></tr>${ALL.map(l=>{const r=u.lessons[l.id];return `<tr><td style="text-align:start"><a href="#lesson-${l.id}" style="color:var(--blue)">${l.title}</a></td><td>${SUBJECTS[l.subj].title}</td><td>${r?toAr(r.best)+' / '+toAr(l.qs.length):'—'}</td><td>${r?'⭐'.repeat(r.stars)||'٠':'—'}</td></tr>`}).join('')}</table></div></div>
+   <div class="card"><h2>الاختبارات التجريبية</h2>${u.tests.length?`<ul class="lst">${u.tests.slice(-10).reverse().map(t=>`<li>${new Date(t.ts).toLocaleDateString('ar-OM')} — ${({math:'الرياضيات',science:'العلوم',mix:'مختلط'})[t.subj]}: <b>${toAr(t.sc)} من ${toAr(t.tot)}</b> في ${toAr(Math.ceil(t.secs/60))} دقيقة</li>`).join('')}</ul>`:'<p>لم تخض اختبارًا بعد. <a href="#test" style="color:var(--blue)">ابدأ الآن</a></p>'}</div>
+   <div class="card"><h2>تقرير لولي الأمر والمعلمة</h2><p>انسخ ملخص التقدم وأرسله عبر الواتساب.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="copyRep">نسخ التقرير</button>${users.length>1?`<span class="tg">${users.map(n=>`<button data-u="${esc(n)}" class="${n===DB.cur?'sel':''}">${esc(DB.users[n].name||n)}</button>`).join('')}</span>`:''}</div><p id="copied" style="color:var(--ok)"></p><p class="src">${u.guest?'🎮 أنت في وضع التدريب بدون رقم سري، ونتائجك لا تُحفظ. ادخل برقمك السري من الصفحة الرئيسية لتُحفظ.':URL_?(u.code?'نتائجك تُرسل إلى معلمتك تلقائيًا.'+(DB.queue.length?' (بعضها ينتظر الاتصال بالإنترنت)':''):'ادخل برقمك السري من الصفحة الرئيسية لتصل نتائجك إلى معلمتك.'):'تُحفظ النتائج على هذا الجهاز.'}</p></div>`;
+  $('#copyRep').onclick=()=>{const t=`تقرير منصة القبس | TIMSS 2027 – الصف الرابع\nالطالب: ${name}${u.cls?' – الصف '+u.cls:''}\nالنجوم: ${totalStars()} من ${ALL.length*3}\nالدروس المنجزة: ${done.length} من ${ALL.length}\n`+done.map(l=>`- ${l.title}: ${u.lessons[l.id].best}/${l.qs.length} صحيحة (${'⭐'.repeat(u.lessons[l.id].stars)})`).join('\n')+(u.tests.length?`\nآخر اختبار تجريبي: ${u.tests.at(-1).sc} من ${u.tests.at(-1).tot}`:'');
+    navigator.clipboard.writeText(t).then(()=>$('#copied').textContent='تم النسخ ✔',()=>$('#copied').textContent='تعذّر النسخ في هذا المتصفح.')};
+  $$('#meBody [data-u]').forEach(b=>b.onclick=()=>{DB.cur=b.dataset.u;save();refreshTop();renderMe();hello()})}
+
+/* enrichment book view */
+const PG={"m1": "٤–٦", "m2": "٧–٨", "m3": "٩", "m4": "١٠–١١", "m5": "١٢–١٣", "s1": "١٤–٢١", "s2": "٢٢–٢٧", "s3": "٢٨–٣٥", "s4": "٣٦–٤٢", "s5": "٤٣–٤٩", "s6": "٥٠–٥٥", "s7": "٥٦–٦٠", "s8": "٦١–٦٧", "s9": "٦٨–٧٢", "s10": "٧٣–٧٦", "s11": "٧٧–٨٠", "s12": "٨١–٨٥", "s13": "٨٦–٩٠", "s14": "٩١–٩٦", "s15": "٩٦–١٠٣"};
+function renderEnrich(){
+  const card=(l,k)=>{const st=lessonStars(l.id);return `<a class="lcard" href="#lesson-${l.id}"><span class="lnum">${toAr(k+1)}</span><span><b>${l.title}</b><small>${l.act||''} · ${toAr(l.qs.length)} سؤالًا ${PG[l.id]?`<span class="pgno">ص ${PG[l.id]}</span>`:''}</small><span class="stars3">${[0,1,2].map(j=>STAR.replace('<svg',`<svg class="${j<st?'on':''}"`)).join('')}</span></span></a>`};
+  const m=SUBJECTS.math.lessons,sc=SUBJECTS.science.lessons;let h='',area='',n=0;
+  h+=`<h2 style="font-size:26px;margin:26px 0 4px">مخرجات TIMSS للصف الرابع – رياضيات</h2><div class="lessons">${m.map(card).join('')}</div>`;
+  h+=`<h2 style="font-size:26px;margin:10px 0 4px">مخرجات TIMSS للصف الرابع – علوم</h2>`;
+  sc.forEach(l=>{if(l.area!==area){h+=(area?'</div>':'')+`<div class="area">${l.area}</div><div class="lessons">`;area=l.area}h+=card(l,n++)});
+  $('#enrBody').innerHTML=h+'</div><p class="src" style="padding-bottom:30px">المصدر: المادة الإثرائية الداعمة لتجويد تعلّم العلوم والرياضيات – الصف الرابع، اللجنة الرئيسة للإشراف على تجويد تعلّم الطلبة، وزارة التعليم. أرقام الصفحات من الكتاب.</p>'}
+
+/* teacher */
+let TD=null,tFilter='',tSearch='',tOpen='';
+const fmtD=t=>t?new Date(t).toLocaleDateString('ar-OM',{day:'numeric',month:'short'}):'—';
+function renderTeacher(){
+  const B=$('#tBody');
+  if(!URL_){B.innerHTML=`<div class="card"><h2>صفحة المعلمة غير مفعّلة هنا</h2><p>تعمل هذه الصفحة في نسخة GitHub Pages بعد ربطها بجدول Google (ملف config.js). اتبعي دليل التركيب المرفق.</p></div>`;return}
+  const pin=sessionStorage.getItem('tpin');
+  if(!pin||!TD){B.innerHTML=`<div class="card" style="max-width:460px"><h2>دخول المعلمة</h2><div class="tbar"><input id="tPin" type="password" inputmode="numeric" placeholder="كلمة مرور المعلمة" class="tin"><button class="btn" id="tGo">دخول</button></div><p id="tErr" style="color:var(--bad)"></p></div>`;
+    $('#tGo').onclick=()=>loadT($('#tPin').value.trim());$('#tPin').onkeydown=e=>{if(e.key==='Enter')$('#tGo').click()};if(pin)loadT(pin);return}
+  const S=TD.filter(x=>(!tFilter||x.cls===tFilter)&&(!tSearch||x.name.includes(tSearch)||x.code.includes(toEn(tSearch)))).sort((a,b)=>b.stars-a.stars||b.correct-a.correct);
+  const classes=[...new Set(TD.map(x=>x.cls))].sort();
+  const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  B.innerHTML=`<div class="card"><div class="tbar noprint"><select id="tCls" aria-label="الصف"><option value="">كل الصفوف</option>${classes.map(c=>`<option ${c===tFilter?'selected':''}>${esc(c)}</option>`).join('')}</select><input id="tSearch" placeholder="ابحثي بالاسم أو الرقم" value="${esc(tSearch)}"><button class="btn ghost" id="tRef">تحديث</button><button class="btn ghost" id="tCsv">تنزيل Excel (CSV)</button><button class="btn ghost" id="tPrint">طباعة</button><button class="btn ghost" id="tOut">خروج</button></div>
+   <div class="kpis"><div class="kpi"><b>${toAr(S.length)}</b><span>طالبًا</span></div><div class="kpi"><b>${toAr(S.filter(x=>x.lessons.length).length)}</b><span>بدؤوا الحل</span></div><div class="kpi"><b>${toAr(sum(S,x=>x.stars))}</b><span>مجموع النجوم</span></div><div class="kpi"><b>${toAr(sum(S,x=>x.correct))}</b><span>إجابة صحيحة</span></div><div class="kpi"><b>${toAr(Math.round(sum(S,x=>x.correct)/Math.max(1,sum(S,x=>x.asked))*100))}٪</b><span>نسبة الإجابات الصحيحة</span></div></div>
+   <div style="overflow-x:auto"><table class="ttab"><tr><th>#</th><th>الاسم</th><th>الصف</th><th>الرقم السري</th><th>النجوم ⭐</th><th>الإجابات الصحيحة</th><th>الموضوعات</th><th>آخر نشاط</th></tr>
+   ${S.map((x,i)=>`<tr class="s" data-c="${esc(x.code)}"><td class="n">${toAr(i+1)}</td><td>${esc(x.name)}</td><td>${esc(x.cls)}</td><td class="n">${toAr(esc(x.code))}</td><td class="n"><b>${toAr(x.stars)}</b></td><td class="n">${toAr(x.correct)} / ${toAr(x.asked)}</td><td class="n">${toAr(x.lessons.length)}</td><td class="n">${fmtD(x.last)}</td></tr>${tOpen===x.code?`<tr class="det"><td colspan="8">${x.lessons.length?x.lessons.map(l=>`${esc(l.title)}: <b>${toAr(l.correct)}/${toAr(l.total)}</b> ${'⭐'.repeat(Math.max(0,Math.min(3,l.stars)))}`).join(' · '):'لم يحل أي موضوع بعد.'}${x.tests.length?`<br>الاختبارات التجريبية: ${x.tests.map(t=>`${esc(t.kind)} ${toAr(t.correct)}/${toAr(t.total)}`).join(' · ')}`:''}</td></tr>`:''}`).join('')}</table></div>
+   ${S.length?'<p class="src noprint">اضغطي على اسم الطالب لترَي نتيجته في كل موضوع.</p>':'<p>لا يوجد طلبة بعد. أضيفي الطلبة من الأسفل، أو يسجّل الطالب نفسه برقم سري من ٤ أرقام.</p>'}</div>
+   <div class="card noprint"><h2>إضافة طلبة وتوليد أرقام سرية</h2><p>اكتبي الصف ثم أسماء الطلبة، كل اسم في سطر. يُولَّد لكل طالب رقم سري من ٤ أرقام ويُحفظ في الجدول.</p>
+    <div class="tbar"><input id="aCls" placeholder="الصف، مثال: ٤/٢" list="clsList" class="tin"></div><textarea id="aNames" class="tin" style="width:100%;min-height:140px" placeholder="اسم في كل سطر"></textarea><div class="tbar" style="margin-top:10px"><button class="btn" id="aGo">توليد الأرقام السرية</button></div><div id="aOut"></div></div>
+   <div class="card"><h2>بطاقات الأرقام السرية</h2><p class="noprint">اطبعي البطاقات وقصّيها ووزّعيها على الطلبة.</p><div class="cards">${S.map(x=>`<div class="ccard"><div>${esc(x.name)}</div><small>الصف ${esc(x.cls)}</small><b>${toAr(esc(x.code))}</b><small>منصة القبس | TIMSS 2027</small></div>`).join('')}</div></div>`;
+  $('#tCls').onchange=e=>{tFilter=e.target.value;renderTeacher()};
+  $('#tSearch').oninput=e=>{tSearch=e.target.value.trim();clearTimeout(renderTeacher.t);renderTeacher.t=setTimeout(()=>{renderTeacher();const i=$('#tSearch');i.focus();i.setSelectionRange(i.value.length,i.value.length)},400)};
+  $('#tRef').onclick=()=>loadT(pin);$('#tOut').onclick=()=>{sessionStorage.removeItem('tpin');TD=null;renderTeacher()};$('#tPrint').onclick=()=>window.print();
+  $$('#tBody tr.s').forEach(r=>r.onclick=()=>{tOpen=tOpen===r.dataset.c?'':r.dataset.c;renderTeacher()});
+  $('#tCsv').onclick=()=>{const rows=[['الاسم','الصف','الرقم السري','النجوم','الإجابات الصحيحة','عدد الأسئلة','الموضوعات المنجزة','آخر نشاط'],...S.map(x=>[x.name,x.cls,x.code,x.stars,x.correct,x.asked,x.lessons.length,x.last?new Date(x.last).toLocaleDateString('ar-OM'):''])];
+    const csv='﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='نتائج-الطلبة.csv';document.body.appendChild(a);a.click();a.remove()};
+  $('#aGo').onclick=async()=>{const cls=$('#aCls').value.trim(),names=$('#aNames').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!cls||!names.length){$('#aOut').textContent='اكتبي الصف والأسماء.';return}
+    $('#aGo').disabled=true;try{const r=await api({action:'addStudents',pin,cls,names});if(!r.ok)throw 0;tFilter=cls;await loadT(pin)}catch(e){$('#aOut').textContent='تعذّر الحفظ، حاولي مرة أخرى.';const b=$('#aGo');if(b)b.disabled=false}};
+}
+async function loadT(pin){if(!pin)return;const e=$('#tErr');if(e)e.textContent='جارٍ التحميل...';
+  try{const r=await api({action:'teacher',pin});if(!r.ok){sessionStorage.removeItem('tpin');TD=null;if($('#tErr'))$('#tErr').textContent='كلمة المرور غير صحيحة.';else renderTeacher();return}
+    sessionStorage.setItem('tpin',pin);TD=r.students;renderTeacher()}catch(x){if($('#tErr'))$('#tErr').textContent='تعذّر الاتصال بجدول Google. تحققي من الإنترنت ومن الرابط في config.js.'}}
+
+/* lightbox */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(b){const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${b.dataset.big}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.lb').forEach(x=>x.remove())});
+/* name */
+function hello(){const n=DB.cur;$('#helloBox').classList.toggle('hide',!n);$('#loginBox').classList.toggle('hide',!!n);
+  if(n){const u=me();$('#helloName').textContent=isGuest()?'':(u.name||n);$('#helloCls').textContent=isGuest()?'أنت تتدرب بدون رقم سري، ولن تُحفظ نتيجتك':(u.cls?'· الصف '+u.cls:'')}
+  $('#gbar').classList.toggle('hide',!(DB.cur==='__guest'))}
+$('#guestBtn').onclick=()=>{DB.cur='__guest';save();hello();refreshTop();sTap();location.hash='enrich'};
+const lmsg=t=>{$('#loginMsg').textContent=t};
+const mergeL=(a,b)=>{const o={...a};for(const k in b){const x=o[k]||{},y=b[k];o[k]={best:Math.max(x.best||0,y.best||0),stars:Math.max(x.stars||0,y.stars||0),total:y.total||x.total,ts:x.ts||Date.now()}}return o};
+$('#nameBtn').onclick=async()=>{
+  const code=toEn($('#codeIn').value),name=$('#nameIn').value.trim(),cls=$('#clsIn').value.trim();
+  if(!/^\d{4}$/.test(code)){lmsg('اكتب رقمك السري: ٤ أرقام.');$('#codeIn').focus();return}
+  if(!name){lmsg('اكتب اسمك.');$('#nameIn').focus();return}
+  if(!cls){lmsg('اكتب صفك، مثل ٤/٢.');$('#clsIn').focus();return}
+  const local=DB.users[code]||{lessons:{},tests:[]};
+  let prof={code,name,cls,lessons:local.lessons||{},tests:local.tests||[]};
+  if(URL_){$('#nameBtn').disabled=true;lmsg('');$('#nameBtn').textContent='...';
+    try{const r=await api({action:'login',code,name,cls});
+      if(!r.ok){lmsg(r.err==='taken'?'هذا الرقم السري مسجّل باسم طالب آخر. تأكد من رقمك أو اسأل معلمتك.':'تعذّر الدخول، تأكد من البيانات.');return}
+      prof.name=r.name;prof.cls=r.cls;prof.lessons=mergeL(prof.lessons,r.lessons||{})}
+    catch(e){DB.queue.unshift({action:'login',code,name,cls})}
+    finally{$('#nameBtn').disabled=false;$('#nameBtn').textContent='دخول'}}
+  DB.users[code]=prof;DB.cur=code;save();hello();refreshTop();sOk();lmsg('');flush();location.hash='enrich'};
+['#codeIn','#nameIn','#clsIn'].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter')$('#nameBtn').click()});
+$('#switchBtn').onclick=()=>{GUEST.lessons={};GUEST.tests=[];DB.cur='';save();hello();refreshTop();['#codeIn','#nameIn','#clsIn'].forEach(id=>$(id).value='');$('#codeIn').focus()};
+$('#sndBtn').onclick=()=>{DB.snd=!DB.snd;save();refreshTop();sTap()};
+
+/* router */
+function route(){
+  if(runner&&runner.stop)runner.stop();
+  $('#quiz').innerHTML='';$('#testRun').innerHTML='';$$('.lb').forEach(x=>x.remove());
+  const h=(location.hash||'#home').slice(1);
+  if(h==='math'||h==='science'||h==='timss'){renderList(h);view('list');navOn(h)}
+  else if(h.startsWith('lesson-')){const id=h.slice(7);renderLesson(id);view('lesson');navOn((ALL.find(l=>l.id===id)||{}).subj)}
+  else if(h==='enrich'){renderEnrich();view('enrich');navOn('enrich')}
+  else if(h==='teacher'){renderTeacher();view('teacher');navOn('')}
+  else if(h==='test'){$('#testRun').innerHTML='';$('#testSetup').classList.remove('hide');view('test');navOn('test')}
+  else if(['about','parents','words','me'].includes(h)){if(h==='words')renderWords($('#wTabs .sel').dataset.v);if(h==='me')renderMe();view(h);navOn(h)}
+  else{view('home');navOn('home')}
+}
+window.addEventListener('hashchange',route);
+hello();refreshTop();route();flush();
+}
+</script>
+</body>
+</html>
