@@ -2,7 +2,7 @@
    مع أنشطة إضافية قليلة بالأسلوب نفسه. أنواع الأسئلة:
    mcq: اختيار واحد | multi: اختر كل الصحيح | order: رتّب | match: صِل/صنّف | num: أكمل بالأرقام
    dom: المجال المعرفي في TIMSS (معرفة / تطبيق / استدلال) */
-const IMG = n => 'img/' + n + '.jpg';
+const IMG = n => '' + n + '.jpg';
 const P = (img, label) => ({ img: IMG(img), label });
 const PC = (img, label) => ({ img: IMG(img), label, cap: false }); // الصورة فيها الكتابة
 
