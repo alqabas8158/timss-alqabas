@@ -55,6 +55,7 @@ h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
   <nav class="nav" id="nav">
     <a href="#home">الرئيسية</a><a href="#math">الرياضيات</a><a href="#science">العلوم</a><a href="#enrich">المادة الإثرائية</a><a href="#timss">أسئلة TIMSS الدولية</a><a href="#test">اختبار تجريبي</a><a href="#about">ما TIMSS؟</a><a href="#parents">ولي الأمر</a><a href="#words">المفردات</a><a href="#me">إنجازاتي</a>
   </nav>
+  <a class="qexit" href="#" onclick="history.back();return false">✕ خروج من الأسئلة</a>
   <div class="tools">
     <button class="chip" id="sndBtn" aria-label="الصوت">🔊</button>
     <a class="chip" href="#me" style="text-decoration:none"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.9 1.6 7.1L12 17.7 5.6 21.3l1.6-7.1L1.8 9.3 9 8.6z"/></svg><span id="starCount">0</span></a>
@@ -272,6 +273,38 @@ h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
 .modal{position:fixed;inset:0;background:#0009;z-index:80;display:grid;place-items:center;padding:16px}
 .mbox{background:var(--card);border-radius:22px;padding:22px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 50px #0005}
 .mbox h3{font-size:22px;margin:4px 0 6px}.mbox p{margin:6px 0}
+.gridm{display:block}.gm{border-collapse:collapse;margin:14px auto;direction:ltr}.gm th,.gm td{border:2px solid var(--blue);padding:6px;text-align:center}.gm th{background:var(--blue);color:#fff;font-size:20px;min-width:70px}.gm th.x{background:var(--sun);color:#1d1400;font-size:24px}.gm td{background:var(--tint)}.gm input{width:96px}.gtot{justify-content:center;margin-top:6px;flex-wrap:wrap}
+
+/* quiz mode: one screen */
+body.quiz footer,body.quiz #lIdea,body.quiz .lhead,body.quiz #v-test .pagehead{display:none}
+body.quiz .top .nav{display:none}
+body.quiz .qbox{margin:8px auto 10px;scroll-margin-top:80px}
+body.quiz .qcard{padding:12px 18px}
+body.quiz .qtext{font-size:clamp(17px,2vw,21px)}
+body.quiz .qimg{max-height:calc(100vh - 460px);min-height:120px;width:auto;max-width:100%}
+body.quiz .qimg.big{max-height:calc(100vh - 445px)}
+body.quiz .opt.big{min-height:50px;font-size:30px;padding:2px}
+body.quiz .qtop{margin-bottom:4px}
+@media(max-width:600px){body.quiz .qlegend{display:none}body.quiz .qcard{padding:10px 12px}body.quiz .qimg,body.quiz .qimg.big{max-height:calc(100vh - 400px)}body.quiz .qact .btn{padding:8px 12px;min-height:44px}body.quiz .qexit{padding:6px 10px;font-size:13px}}
+body.quiz .opts{margin-top:10px;gap:8px}
+body.quiz .opt{min-height:48px;padding:8px 12px}
+body.quiz .opt.pic img{aspect-ratio:auto;height:calc((100vh - 470px)/2.2);min-height:70px;max-height:150px}
+body.quiz .qnav{margin:0 0 2px}body.quiz .qnav button{min-width:34px;height:34px}
+body.quiz .qlegend{margin-bottom:6px}
+body.quiz .qact{margin-top:10px}
+body.quiz .fb{margin-top:10px;padding:10px 14px}
+body.quiz .mrow{padding:6px 0}body.quiz .mrow img{max-height:90px;width:auto}
+.qexit{display:none}
+body.quiz .qexit{display:inline-flex;align-items:center;gap:6px;background:#ffffff26;color:#fff;border:0;border-radius:99px;padding:6px 14px;font-weight:700;min-height:40px;text-decoration:none}
+/* comparison rows */
+.cmp{display:flex;align-items:center;justify-content:center;gap:12px;direction:ltr;font-size:clamp(22px,2.6vw,28px);min-width:300px;font-weight:700;flex-wrap:wrap}
+.cmp .slot{width:66px;height:66px;border:3px dashed var(--blue);border-radius:18px;display:grid;place-items:center;font-size:40px;color:var(--blue);background:var(--tint);font-family:Arial,sans-serif}
+.cmp .slot.f{border-style:solid;background:#fff}
+.mrow.right .slot{border-color:var(--ok);color:var(--ok);background:var(--okbg)}.mrow.wrong .slot{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
+.mrow.cmprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 28px;padding:6px 0}
+.mrow.cmprow .tg{direction:ltr}.mrow.cmprow .fix{flex-basis:100%;text-align:center}
+.cmp .slot{width:58px;height:58px;font-size:36px}
+.mrow.cmprow .tg{justify-content:center}.mrow.cmprow .tg button.big{min-width:64px;min-height:56px;font-size:30px}
 .shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
 .pop{animation:pp .5s}@keyframes pp{50%{transform:scale(1.04)}}
 .confetti{position:fixed;pointer-events:none;z-index:50;font-size:26px;animation:fl 1.1s ease-out forwards}@keyframes fl{to{transform:translateY(-160px) rotate(40deg);opacity:0}}
@@ -528,8 +561,13 @@ function Runner(host,qs,opt){
       if(q.t==='multi')h+=`<div style="color:var(--soft);font-size:15px;margin-top:10px">اختر أكثر من إجابة.</div>`;
       h+=`<div class="opts ${pics?'pics':'txt'}">${q.opts.map((o,k)=>optHTML(q,o,k)).join('')}</div>`}
     if(q.t==='order'){h+=`<div class="seq" id="seq"></div><div class="pool" id="pool"></div>`}
-    if(q.t==='match'){h+=`<div style="margin-top:12px">${q.rows.map((r,k)=>`<div class="mrow" data-r="${k}"><div class="lbl ${q.ltr?'ltr':''}">${typeof r[0]==='object'?`<img src="${r[0].img}" alt="${esc(r[0].label)}">`:r[0]}</div><div><div class="tg">${q.targets.map((t,j)=>`<button data-t="${j}" class="${q.ltr?'big':''}">${esc(t)}</button>`).join('')}</div><div class="fix"></div></div></div>`).join('')}</div>`}
-    if(q.t==='num'){h+=`<div class="nums"${q.join?' style="direction:ltr;justify-content:flex-end"':''}>${q.fields.map((f,k)=>{const o=typeof f==='object'?f:{a:f};return (k&&q.join?`<b style="font-size:22px">${q.join}</b>`:'')+`<label>${o.pre||''}<input inputmode="numeric" autocomplete="off" data-k="${k}" aria-label="الإجابة ${k+1}">${o.post||''}</label>`}).join('')}</div>`}
+    if(q.t==='match'){const tgs=`<div class="tg">${q.targets.map((t,j)=>`<button data-t="${j}" class="${q.ltr?'big':''}">${esc(t)}</button>`).join('')}</div><div class="fix"></div>`;
+      h+=`<div style="margin-top:12px">${q.rows.map((r,k)=>{const c=q.ltr&&typeof r[0]==='string'&&r[0].includes('○');
+        if(c){const [x,y]=r[0].split('○');return `<div class="mrow cmprow" data-r="${k}"><div class="cmp"><span>${x.trim()}</span><span class="slot">؟</span><span>${y.trim()}</span></div><div>${tgs}</div></div>`}
+        return `<div class="mrow" data-r="${k}"><div class="lbl ${q.ltr?'ltr':''}">${typeof r[0]==='object'?`<img src="${r[0].img}" alt="${esc(r[0].label)}">`:r[0]}</div><div>${tgs}</div></div>`}).join('')}</div>`}
+    if(q.t==='num'&&q.gridm){const C=q.gridm.cols,R=q.gridm.rows;let k=0;
+      h+=`<div class="nums gridm"><table class="gm"><tr><th class="x">×</th>${C.map(c=>`<th>${toAr(c)}</th>`).join('')}</tr>${R.map(r=>`<tr><th>${toAr(r)}</th>${C.map(()=>`<td><input inputmode="numeric" autocomplete="off" data-k="${k}" aria-label="المربع ${++k}"></td>`).join('')}</tr>`).join('')}</table><label class="gtot">${q.fields[k].pre}<input inputmode="numeric" autocomplete="off" data-k="${k}" aria-label="المجموع"></label></div>`}
+    else if(q.t==='num'){h+=`<div class="nums"${q.join?' style="direction:ltr;justify-content:flex-end"':''}>${q.fields.map((f,k)=>{const o=typeof f==='object'?f:{a:f};return (k&&q.join?`<b style="font-size:22px">${q.join}</b>`:'')+`<label>${o.pre||''}<input inputmode="numeric" autocomplete="off" data-k="${k}" aria-label="الإجابة ${k+1}">${o.post||''}</label>`}).join('')}</div>`}
     return h}
   function bind(q){
     const box=host.querySelector('.qcard');
@@ -544,7 +582,7 @@ function Runner(host,qs,opt){
         pool.querySelectorAll('.oc').forEach(b=>b.onclick=()=>{if(state.locked)return;sTap();state.v.push(+b.dataset.n);draw();nav()});
         seq.querySelectorAll('.oc').forEach(b=>b.onclick=()=>{if(state.locked)return;state.v=state.v.filter(n=>n!=+b.dataset.n);draw();nav()})};
       draw()}
-    if(q.t==='match'){if(!state.v)state.v={};box.querySelectorAll('.mrow').forEach(r=>r.querySelectorAll('button').forEach(b=>{if(state.v[r.dataset.r]===+b.dataset.t)b.classList.add('sel');b.onclick=()=>{if(state.locked)return;sTap();r.classList.remove('wrong');r.querySelector('.fix').textContent='';r.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');state.v[r.dataset.r]=+b.dataset.t;nav()}}))}
+    if(q.t==='match'){if(!state.v)state.v={};box.querySelectorAll('.mrow').forEach(r=>{const sl=r.querySelector('.slot');const upd=()=>{if(sl){const t=state.v[r.dataset.r];sl.textContent=t==null?'؟':q.targets[t];sl.classList.toggle('f',t!=null)}};upd();r.querySelectorAll('button').forEach(b=>{if(state.v[r.dataset.r]===+b.dataset.t)b.classList.add('sel');b.onclick=()=>{if(state.locked)return;sTap();r.classList.remove('wrong');r.querySelector('.fix').textContent='';r.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');state.v[r.dataset.r]=+b.dataset.t;upd();nav()}})})}
     if(q.t==='num'){if(!state.v)state.v=q.fields.map(()=>'');box.querySelectorAll('.nums input').forEach((inp,k)=>{inp.value=state.v[k]||'';inp.disabled=state.locked;inp.oninput=()=>{inp.classList.remove('wrong');state.v[k]=inp.value;nav()}})}
   }
   function hasAns(q,s){const v=s.v;if(v==null)return false;
@@ -564,7 +602,7 @@ function Runner(host,qs,opt){
     const box=host.querySelector('.qcard');
     if(q.t==='mcq'||q.t==='multi'){const A=q.t==='mcq'?[q.a]:q.a;box.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k;if(b.classList.contains('sel')&&!A.includes(k))b.classList.add('wrong');if(reveal&&A.includes(k))b.classList.add('right')})}
     if(q.t==='order'){const s=box.querySelector('#seq');const ok=grade(q,state);s.classList.add(ok?'right':'wrong');if(reveal&&!ok&&!box.querySelector('.ordfix')){s.insertAdjacentHTML('afterend',`<div class="fb ok ordfix" style="margin-top:8px"><span>الترتيب الصحيح: <b>${q.items.map(x=>typeof x==='object'?x.label:x).join(' ← ')}</b></span></div>`)}}
-    if(q.t==='match')box.querySelectorAll('.mrow').forEach(r=>{const k=r.dataset.r,ok=q.targets[state.v[k]]===q.rows[k][1];r.classList.toggle('right',ok);r.classList.toggle('wrong',!ok);if(reveal&&!ok)r.querySelector('.fix').textContent='✔ الصحيح: '+q.rows[k][1]});
+    if(q.t==='match')box.querySelectorAll('.mrow').forEach(r=>{const k=r.dataset.r,ok=q.targets[state.v[k]]===q.rows[k][1];r.classList.toggle('right',ok);r.classList.toggle('wrong',!ok);if(reveal&&!ok)r.querySelector('.fix').textContent='✔ الصحيح: '+(q.ltr?'\u2066'+q.rows[k][1]+'\u2069':q.rows[k][1])});
     if(q.t==='num')box.querySelectorAll('.nums input').forEach((inp,k)=>{const a=val(q.fields[k]),ok=q.join&&!reveal?q.fields.some(g=>val(g)===+toEn(inp.value)):+toEn(inp.value)===a;inp.classList.toggle('right',ok);inp.classList.toggle('wrong',!ok);if(reveal&&!ok){inp.value=toAr(a);inp.classList.add('right')}})}
   function cls(k){const s=ST[k],q=qs[k];let c='';
     if(learn&&s.locked)c=s.res===1?'ok':s.res===.5?'half':'no';else if(touched(q,s))c='ans';
@@ -666,7 +704,8 @@ function renderLesson(id){
   $('#quiz').innerHTML='';
   $('#startQ').onclick=()=>{$('.startRow').classList.add('hide');startLesson(L,L.qs)}}
 function startLesson(L,qs){
-  runner=Runner($('#quiz'),qs,{mode:'learn',onDone:(sc,tot,log)=>{
+  document.body.classList.add('quiz');
+  runner=Runner($('#quiz'),qs,{mode:'learn',onDone:(sc,tot,log)=>{document.body.classList.remove('quiz');
     const p=sc/tot,st=starsFor(p),u=me(),old=u.lessons[L.id]||{};
     const right=log.filter(x=>x>0).length;
     if(qs===L.qs){u.lessons[L.id]={best:Math.max(old.best||0,right),stars:Math.max(old.stars||0,st),total:qs.length,ts:Date.now()};
@@ -688,7 +727,8 @@ $('#tStart').onclick=()=>{
   const pool=ALL.filter(l=>tSubj==='mix'||l.subj===tSubj).flatMap(l=>l.qs.map(q=>({...q,from:l.title})));
   const qs=shuffle(pool).slice(0,tCount);
   $('#testSetup').classList.add('hide');
-  runner=Runner($('#testRun'),qs,{mode:'test',onDone:(sc,tot,log,secs)=>{
+  document.body.classList.add('quiz');
+  runner=Runner($('#testRun'),qs,{mode:'test',onDone:(sc,tot,log,secs)=>{document.body.classList.remove('quiz');
     const st=starsFor(sc/tot),u=me();u.tests.push({subj:tSubj,sc,tot,secs,ts:Date.now()});save();
     if(u.code)push({action:'test',code:u.code,kind:({math:'الرياضيات',science:'العلوم',mix:'مختلط'})[tSubj],correct:sc,total:tot,secs});
     const names={math:'الرياضيات',science:'العلوم',mix:'مختلط'};
@@ -794,7 +834,7 @@ $('#sndBtn').onclick=()=>{DB.snd=!DB.snd;save();refreshTop();sTap()};
 /* router */
 function route(){
   if(runner&&runner.stop)runner.stop();
-  $('#quiz').innerHTML='';$('#testRun').innerHTML='';$$('.lb').forEach(x=>x.remove());
+  document.body.classList.remove('quiz');$('#quiz').innerHTML='';$('#testRun').innerHTML='';$$('.lb').forEach(x=>x.remove());
   const h=(location.hash||'#home').slice(1);
   if(h==='math'||h==='science'||h==='timss'){renderList(h);view('list');navOn(h)}
   else if(h.startsWith('lesson-')){const id=h.slice(7);renderLesson(id);view('lesson');navOn((ALL.find(l=>l.id===id)||{}).subj)}
