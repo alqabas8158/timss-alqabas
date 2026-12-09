@@ -57,6 +57,7 @@ h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
   </nav>
   <a class="qexit" href="#" onclick="history.back();return false">✕ خروج من الأسئلة</a>
   <div class="tools">
+    <a class="chip" href="#teacher" title="صفحة المعلمة" aria-label="صفحة المعلمة" style="text-decoration:none">🔒</a>
     <button class="chip" id="sndBtn" aria-label="الصوت">🔊</button>
     <a class="chip" href="#me" style="text-decoration:none"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.9 1.6 7.1L12 17.7 5.6 21.3l1.6-7.1L1.8 9.3 9 8.6z"/></svg><span id="starCount">0</span></a>
   </div>
@@ -86,7 +87,7 @@ h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px);position:relative}
 .tile{background:#fff;color:var(--blue);text-decoration:none;aspect-ratio:1.08;border-radius:34px;padding:clamp(14px,2.2vw,24px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 0 #0003,0 2px 0 #fff8 inset;transition:transform .2s}
 .tile:hover{transform:translateY(-4px)}
-.tile:nth-child(1){border-bottom-left-radius:6px}.tile:nth-child(2){border-bottom-right-radius:6px}.tile:nth-child(3){border-top-left-radius:6px}.tile:nth-child(4){border-top-right-radius:6px}
+.tile:nth-child(odd){border-bottom-left-radius:6px}.tile:nth-child(even){border-bottom-right-radius:6px}
 .tile svg{width:clamp(46px,7vw,76px);height:auto;stroke:var(--blue);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .tile b{font-size:clamp(19px,2.4vw,26px);display:block;line-height:1.15}.tile small{font-size:14px;color:#557189;display:block}
 .tiles .dia{position:absolute;width:30px;height:30px;background:var(--sun);transform:rotate(45deg);top:50%;left:50%;margin:-15px 0 0 -15px;border-radius:6px;z-index:2;box-shadow:0 0 0 6px var(--blue)}
@@ -108,25 +109,16 @@ h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
       <p class="lead"><b>منصة القبس للتدريب على <span dir="ltr">TIMSS</span></b><br>لطلبة الصف الرابع في الرياضيات والعلوم: أنشطة تفاعلية بالصور، وتصحيح فوري، ونجوم تحفّزك.</p>
       <div class="entry" id="loginBox"><div class="ecard"><b>🔐 الدخول برقمي السري</b><small>تُحفظ نتيجتي وتصل إلى معلمتي</small><div class="hello login"><input id="codeIn" placeholder="الرقم السري" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="الرقم السري"><input id="nameIn" placeholder="اسمك" maxlength="40" autocomplete="off" aria-label="الاسم"><input id="clsIn" placeholder="الصف ٤/٢" maxlength="12" list="clsList" autocomplete="off" aria-label="الصف"><datalist id="clsList"><option value="٤/١"><option value="٤/٢"><option value="٤/٣"><option value="٤/٤"><option value="٤/٥"><option value="٤/٦"></datalist><button class="btn sun" id="nameBtn">دخول</button><div id="loginMsg" class="lmsg"></div></div></div><button class="ecard guest" id="guestBtn"><b>🎮 الدخول بدون رقم سري</b><small>للتدريب فقط، لا تُحفظ النتيجة</small><span class="btn ghost">ابدأ التدريب</span></button></div>
       <div class="hello hide" id="helloBox"><span style="font-size:20px">أهلًا <b id="helloName"></b> 👋 <small id="helloCls" style="opacity:.85"></small></span><button class="btn ghost" id="switchBtn" style="background:#ffffff26;color:#fff">طالب آخر</button></div>
-      <div class="tags"><span dir="ltr">TIMSS 2027 / Oman</span><span>#نفكر_نتعلم_نرتقي</span><span>#TIMSS2027_سلطنة_عمان</span></div>
+      <div class="tags"><span>مدرسة القبس للصفوف (١–٤)</span><span>مديرة المدرسة: أ. منى سعيد المدسم الكثيري</span><span>تجميع وإعداد: معلم أول مجال ثاني: أ. إيمان عبيدون</span><span>#نفكر_نتعلم_نرتقي</span></div>
     </div>
     <div class="tiles">
-      <a class="tile" href="#test"><svg viewBox="0 0 48 48"><path d="M8 8v32h32"/><path d="M14 32l8-9 6 5 11-13"/><path d="M33 15h6v6"/></svg><span><b>اختبار تجريبي</b><small>أسئلة مختلطة من المادة الإثرائية</small></span></a>
-      <a class="tile" href="#math"><svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="5"/><path d="M15 15h7M18.5 11.5v7M27 15h7M15 30l6 6M21 30l-6 6M27 31h7M27 35h7"/></svg><span><b>الرياضيات</b><small>٥ مخرجات تعليمية · أعداد وهندسة وبيانات</small></span></a>
-      <a class="tile" href="#about"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="3"/><ellipse cx="24" cy="24" rx="17" ry="7"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(-60 24 24)"/></svg><span><b>ما TIMSS؟</b><small>تعرّف على الدراسة الدولية</small></span></a>
-      <a class="tile" href="#science"><svg viewBox="0 0 48 48"><path d="M19 6h10M21 6v13L9 38a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 38L27 19V6"/><path d="M14 31h20"/></svg><span><b>العلوم</b><small>١٥ موضوعًا · فيزياء وأرض وأحياء</small></span></a>
-      <i class="dia"></i>
+      <a class="tile" href="#math"><svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="5"/><path d="M15 15h7M18.5 11.5v7M27 15h7M15 30l6 6M21 30l-6 6M27 31h7M27 35h7"/></svg><span><b>الرياضيات</b><small>٥ مخرجات تعليمية</small></span></a>
+      <a class="tile" href="#science"><svg viewBox="0 0 48 48"><path d="M19 6h10M21 6v13L9 38a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 38L27 19V6"/><path d="M14 31h20"/></svg><span><b>العلوم</b><small>١٥ موضوعًا</small></span></a>
+      <a class="tile" href="#enrich"><svg viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-17-2v28c5-2 12-2 17 2 5-4 12-4 17-2V10c-5-2-12-2-17 2z"/><path d="M24 12v28"/></svg><span><b>المادة الإثرائية</b><small>أنشطة الكتاب تفاعليًا</small></span></a>
+      <a class="tile" href="#timss"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/></svg><span><b>أسئلة TIMSS الدولية</b><small>١٨٦ سؤالًا من 1995 و 2003</small></span></a>
+      <a class="tile" href="#test"><svg viewBox="0 0 48 48"><path d="M8 8v32h32"/><path d="M14 32l8-9 6 5 11-13"/><path d="M33 15h6v6"/></svg><span><b>اختبار تجريبي</b><small>أسئلة مختلطة مع مؤقّت</small></span></a>
+      <a class="tile" href="#parents"><svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="6"/><circle cx="33" cy="17" r="5"/><path d="M6 40c0-8 5-13 11-13s11 5 11 13M26 40c0-6 3-10 7-10s8 4 8 10"/></svg><span><b>ركن ولي الأمر</b><small>ما TIMSS؟ وكيف تدعم ابنك</small></span></a>
     </div>
-  </div></div>
-  <div class="band2"><div class="wrap">
-    <div class="row3">
-      <div class="card"><h3>١. اقرأ الفكرة</h3><p>كل درس يبدأ بفكرة قصيرة واضحة من المادة الإثرائية لوزارة التعليم.</p></div>
-      <div class="card"><h3>٢. تدرّب واكتشف</h3><p>اختر الصورة الصحيحة، رتّب، صِل، واكتب الأرقام. لك محاولتان في كل سؤال.</p></div>
-      <div class="card"><h3>٣. اجمع النجوم</h3><p>كلما أتقنت الدرس زادت نجومك. جرّب الاختبار التجريبي لتعرف مستواك.</p></div>
-    </div>
-    <a class="enrBand" href="#enrich"><img src="cover.jpg" alt="غلاف المادة الإثرائية للصف الرابع"><span><small>من وزارة التعليم</small><b>المادة الإثرائية الداعمة لتجويد تعلّم العلوم والرياضيات</b><p>حُلّ أنشطة المادة الإثرائية وأسئلتها كما في الكتاب، صفحة بصفحة، ولكن تفاعليًا مع تصحيح فوري.</p><span class="btn sun">افتح المادة الإثرائية وابدأ الحل</span></span></a>
-    <a class="enrBand relBand" href="#timss"><span class="relPic"><img src="m03_002.jpg" alt=""><img src="s95_133.jpg" alt=""></span><span><small>أسئلة حقيقية من الاختبارات الدولية</small><b>أسئلة TIMSS 1995 و 2003 للصف الرابع</b><p>١٨٦ سؤالًا منشورًا في الرياضيات والعلوم بترجمتها العربية، مقسّمة إلى مجموعات. اختر مجموعة وحلّها تفاعليًا.</p><span class="btn sun">اختر مجموعة وابدأ</span></span></a>
-    <a class="parentBand" href="#parents" style="text-decoration:none"><span class="ic">👨‍👩‍👧</span><span><b style="font-size:22px">ركن ولي الأمر</b><p>ما دراسة TIMSS؟ ما دورك؟ وكيف تدعم ابنك في البيت ويوم الاختبار؟</p></span><span class="btn sun">ادخل</span></a>
   </div></div>
 </section>
 
@@ -347,6 +339,109 @@ body.quiz .qexit{display:inline-flex;align-items:center;gap:6px;background:#ffff
 .lb{position:fixed;inset:0;background:#000c;z-index:60;display:grid;place-items:center;padding:16px;cursor:zoom-out}.lb img{max-width:100%;max-height:92vh;border-radius:14px}
 details.faq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
 details.faq summary{font-weight:600;cursor:pointer;min-height:32px}
+
+.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.tabbar button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:7px 16px;font-weight:700;font-size:15px;color:var(--ink);min-height:42px}
+.tabbar button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabhide{display:none!important}
+.tabhead{display:none}
+@media (min-width:900px) and (min-height:560px){
+  footer{display:none}
+  .top .wrap{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}
+  .nav{order:0;width:auto;margin-inline-end:auto}.brand{margin-inline-end:0}
+  .nav{flex:1 1 0;min-width:0;flex-wrap:wrap;overflow:visible;gap:2px;row-gap:2px}
+  .nav a{padding:5px 7px;font-size:13.5px}
+  .brand small{display:none}.brand img{height:28px}.brand b{font-size:15px}
+  .brand>span:last-child{display:none}
+  .chip{padding:4px 9px}.tools{gap:4px}.top .wrap{gap:8px}
+  .gal img{max-height:calc(100vh - 290px)!important;width:auto;margin:auto}
+  .gal button{display:flex;justify-content:center;background:none}
+
+  .pagehead{padding:10px 0 12px}.pagehead h1{font-size:26px;display:inline}.pagehead p{display:inline;margin-inline-start:12px;font-size:15px}
+  .prose{padding:10px 0 14px;gap:10px}
+  .prose .card{padding:16px 20px}.prose h2{font-size:22px}
+  .lessons{padding:10px 0 12px;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .lcard{padding:10px 12px;grid-template-columns:44px minmax(0,1fr);gap:10px}.lnum{width:44px;height:44px;font-size:18px;border-radius:14px}
+  .lcard b{font-size:16px}.lcard small{font-size:13px}.stars3 svg{width:15px;height:15px}
+  .area{margin:10px 0 0}
+  .enrHead{padding:10px 0}.enrHead .wrap{grid-template-columns:minmax(0,1fr) auto;gap:16px}.enrHead img{height:110px;width:auto}.enrHead h1{font-size:24px}.enrHead .tag{margin:4px 0;font-size:13px}.enrHead p{font-size:14px}
+  #enrBody .src{display:none}
+  .hero{padding:14px 0;min-height:calc(100vh - 66px)}
+  .heroLogo{width:min(230px,55%);margin-bottom:8px}
+  .hero h1{font-size:clamp(28px,3vw,40px)}
+  .hero .lead{font-size:16px;margin:6px 0}.hero .lead b{font-size:18px}
+  .entry{margin-top:10px}.ecard{padding:10px 12px}.ecard b{font-size:16px}.hello input{min-height:42px}.ecard .btn{min-height:42px;padding:6px 16px}
+  .tags{margin-top:8px;font-size:12.5px;gap:4px 14px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tile{aspect-ratio:auto;height:min(calc((100vh - 66px - 28px - 24px)/3),190px);border-radius:24px;padding:14px 16px;box-shadow:0 8px 0 #0003}
+  .tile svg{width:44px}.tile b{font-size:clamp(17px,1.7vw,22px)}.tile small{font-size:13px}
+  .lhead{padding:10px 0 18px}.lhead h1{font-size:28px}
+  .idea h2{font-size:19px;margin-bottom:6px}.idea li{margin-bottom:3px}.ideaGrid .card{padding:14px 18px}.ideaGrid>div{gap:10px!important}
+  .ideaPic img{max-height:calc(100vh - 360px);object-fit:contain}
+  .startRow{margin:12px 0 14px}
+  .gal img{max-height:calc(100vh - 330px);object-fit:contain}
+  .g2 .shot img{max-height:calc(100vh - 280px);object-fit:contain}
+  .feat{padding:10px 14px}.g4{gap:10px}
+  .wc{min-height:84px;font-size:18px;padding:10px}
+  #wList{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .review{max-height:36vh;overflow:auto}
+  #testSetup .card{padding:16px 20px}
+  .tpanel{max-height:calc(100vh - 210px);overflow:auto}
+}
+
+/* ===== professional polish ===== */
+:root{--shadow:0 1px 2px #0d2a3f12,0 6px 20px #0d2a3f0f;--shadow2:0 2px 4px #0d2a3f14,0 14px 34px #0d2a3f1f;--g1:#005a91;--g2:#0077BE;--g3:#1f9be0}
+.top{background:linear-gradient(100deg,var(--g1),var(--g2) 60%,var(--g3));box-shadow:0 4px 18px #00457033}
+.nav a{transition:background .15s,opacity .15s}.nav a:hover{background:#ffffff1f;opacity:1}
+.nav a.on{box-shadow:0 2px 8px #0003}
+.chip{box-shadow:inset 0 0 0 1px #ffffff2a}
+.card,.qcard,.prose .card{border-color:light-dark(#e3eef6,#1d4563);box-shadow:var(--shadow)}
+.btn{box-shadow:0 2px 0 #0002,0 6px 14px #0077be2a;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}.btn.ghost{box-shadow:none}.btn.sun{box-shadow:0 2px 0 #0001,0 6px 14px #ffb81c55}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#2aa7ee55,transparent 60%),radial-gradient(900px 500px at 0% 110%,#00385e88,transparent 60%),linear-gradient(135deg,var(--g1),var(--g2))}
+.ecard{backdrop-filter:blur(6px);box-shadow:0 10px 30px #00284433}
+/* tiles: refined doors */
+.tile{--a:var(--blue);--at:#e6f2fa;position:relative;overflow:hidden;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding-inline:14px!important;box-shadow:0 10px 30px #00284440;border-radius:22px!important;transition:transform .2s,box-shadow .2s}
+.tile::after{content:"";position:absolute;inset-inline-end:-36px;top:-36px;width:110px;height:110px;border-radius:50%;background:var(--at);opacity:.7;z-index:0;transition:transform .3s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 16px 36px #0028444d}.tile:hover::after{transform:scale(1.25)}
+.tile svg{position:relative;z-index:1;flex:none;width:58px!important;height:58px;padding:11px;border-radius:18px;background:var(--at);stroke:var(--a)}
+.tile span{position:relative;z-index:1}
+.tile b{color:var(--a)}
+.tile:nth-child(1){--a:#0077BE;--at:#e3f1fb}.tile:nth-child(2){--a:#0f9d6b;--at:#e2f6ee}.tile:nth-child(3){--a:#7a4cc2;--at:#efe8fa}
+.tile:nth-child(4){--a:#0a8aa0;--at:#e0f4f7}.tile:nth-child(5){--a:#e07a12;--at:#fdf0e1}.tile:nth-child(6){--a:#d04b7c;--at:#fbe7ef}
+/* page heads */
+.pagehead,.lhead,.enrHead{background:radial-gradient(800px 300px at 90% -50%,#2aa7ee66,transparent 60%),linear-gradient(120deg,var(--g1),var(--g2))}
+.pagehead h1{letter-spacing:0}
+/* lesson cards */
+.lcard{box-shadow:var(--shadow);border-color:light-dark(#e3eef6,#1d4563);border-radius:18px!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+.lcard:hover{transform:translateY(-3px);box-shadow:var(--shadow2);border-color:var(--blue)}
+.lnum{background:linear-gradient(135deg,var(--g3),var(--g1))!important;color:#fff!important;box-shadow:0 4px 10px #0077be40}
+/* tabs: segmented */
+.tabbar{background:light-dark(#e8f1f8,#0c2a40);border-radius:16px;padding:5px;gap:4px;width:fit-content;max-width:100%}
+.tabbar button{border:0;background:transparent;min-height:38px;padding:6px 16px;border-radius:12px;color:var(--soft);transition:background .15s,color .15s}
+.tabbar button:hover{color:var(--blue)}
+.tabbar button.on{background:var(--card);color:var(--blue);box-shadow:0 2px 6px #0d2a3f1f}
+/* quiz */
+.qcard{border-radius:22px!important}
+.opt{background:var(--card);box-shadow:0 1px 0 light-dark(#d5e5f1,#1d4563)}
+.opt:hover{border-color:var(--blue);background:var(--tint)}
+.qtop{gap:10px}.qtop .qnav{margin:0!important;flex:1;justify-content:flex-start}
+.qnav button{border-radius:10px;transition:transform .12s}
+.qnav button.cur{outline:0;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--blue)}
+.qlegend{font-size:12px}
+body.quiz .gbar{display:none}
+body.quiz .opts:has(>.opt.big){grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+body.quiz .mrow img{max-height:66px}
+body.quiz .mrow{padding:4px 0}
+body.quiz .tg button{min-height:38px;padding:4px 10px}
+body.quiz .qlegend{line-height:1.5;margin-bottom:10px;position:relative;z-index:1}
+@media (min-width:900px){
+ body.quiz .mlist:has(>.mrow:nth-child(5)):not(:has(img)):not(:has(.cmp)){display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+ body.quiz .mlist .mrow:not(.cmprow){grid-template-columns:minmax(90px,170px) minmax(0,1fr)}
+ body.quiz .qcard:has(.qtab) .qimg{max-height:calc(100vh - 620px)}
+ body.quiz .qcard:has(.mrow:nth-child(4)) .qimg{max-height:calc(100vh - 500px)}
+}
 </style>
 <section id="v-about" class="view hide">
   <div class="pagehead"><div class="wrap"><h1>ما دراسة TIMSS؟</h1><p>الدراسة الدولية للاتجاهات في الرياضيات والعلوم — للصفين الرابع والثامن.</p></div></div>
@@ -562,7 +657,7 @@ function Runner(host,qs,opt){
       h+=`<div class="opts ${pics?'pics':'txt'}">${q.opts.map((o,k)=>optHTML(q,o,k)).join('')}</div>`}
     if(q.t==='order'){h+=`<div class="seq" id="seq"></div><div class="pool" id="pool"></div>`}
     if(q.t==='match'){const tgs=`<div class="tg">${q.targets.map((t,j)=>`<button data-t="${j}" class="${q.ltr?'big':''}">${esc(t)}</button>`).join('')}</div><div class="fix"></div>`;
-      h+=`<div style="margin-top:12px">${q.rows.map((r,k)=>{const c=q.ltr&&typeof r[0]==='string'&&r[0].includes('○');
+      h+=`<div class="mlist" style="margin-top:12px">${q.rows.map((r,k)=>{const c=q.ltr&&typeof r[0]==='string'&&r[0].includes('○');
         if(c){const [x,y]=r[0].split('○');return `<div class="mrow cmprow" data-r="${k}"><div class="cmp"><span>${x.trim()}</span><span class="slot">؟</span><span>${y.trim()}</span></div><div>${tgs}</div></div>`}
         return `<div class="mrow" data-r="${k}"><div class="lbl ${q.ltr?'ltr':''}">${typeof r[0]==='object'?`<img src="${r[0].img}" alt="${esc(r[0].label)}">`:r[0]}</div><div>${tgs}</div></div>`}).join('')}</div>`}
     if(q.t==='num'&&q.gridm){const C=q.gridm.cols,R=q.gridm.rows;let k=0;
@@ -614,8 +709,7 @@ function Runner(host,qs,opt){
   function show(k){
     i=k;const q=qs[i];state=ST[i];
     host.innerHTML=`<div class="qbox">
-      <div class="qtop"><span class="dom">${q.dom||''}</span>${learn?'':`<span class="timer" id="tmr"></span>`}<span id="left" class="leftc"></span></div>
-      <div class="qnav" role="navigation" aria-label="أرقام الأسئلة">${qs.map((_,j)=>`<button data-i="${j}" aria-label="السؤال ${j+1}">${toAr(j+1)}</button>`).join('')}</div>
+      <div class="qtop"><span class="dom">${q.dom||''}</span>${learn?'':`<span class="timer" id="tmr"></span>`}<div class="qnav" role="navigation" aria-label="أرقام الأسئلة">${qs.map((_,j)=>`<button data-i="${j}" aria-label="السؤال ${j+1}">${toAr(j+1)}</button>`).join('')}</div><span id="left" class="leftc"></span></div>
       <div class="qlegend">${learn?'<span><i class="lg ok"></i>صحيحة</span><span><i class="lg half"></i>صحيحة من المحاولة الثانية</span><span><i class="lg no"></i>خطأ</span>':''}<span><i class="lg ans"></i>${learn?'أجبتَ ولم تتحقق':'أجبتَ'}</span><span><i class="lg"></i>لم تُحلّ بعد</span></div>
       <div class="qcard pop"><div class="qtext">${canSay?'<button class="say" aria-label="اقرأ السؤال" title="اقرأ السؤال والخيارات">🔊</button>':''}<span>${toAr(i+1)}) ${q.q}</span></div>${body(q)}
       <div id="fb">${state.fb||''}</div>
@@ -686,7 +780,7 @@ function renderList(s){
     const c=`<a class="lcard" href="#lesson-${l.id}"><span class="lnum">${toAr(k+1)}</span><span><b>${l.title}</b><small>${l.sub} · ${toAr(l.qs.length)} سؤالًا</small><span class="stars3">${[0,1,2].map(j=>STAR.replace('<svg',`<svg class="${j<st?'on':''}"`)).join('')}</span></span></a>`;
     h+=c});
   if(!lastArea)h=`<div class="lessons">${h}</div>`;else h+='</div>';
-  $('#listBody').innerHTML=h}
+  $('#listBody').innerHTML=h;tabList($('#listBody'),'list-'+s)}
 
 function renderLesson(id){
   const L=ALL.find(l=>l.id===id);if(!L){location.hash='home';return}
@@ -756,6 +850,7 @@ function renderMe(){
    <div class="card"><h2>تقدّمي في الدروس</h2><div style="overflow-x:auto"><table class="qtab" style="width:100%;margin:0"><tr><th>الدرس</th><th>المادة</th><th>الإجابات الصحيحة</th><th>النجوم</th></tr>${ALL.map(l=>{const r=u.lessons[l.id];return `<tr><td style="text-align:start"><a href="#lesson-${l.id}" style="color:var(--blue)">${l.title}</a></td><td>${SUBJECTS[l.subj].title}</td><td>${r?toAr(r.best)+' / '+toAr(l.qs.length):'—'}</td><td>${r?'⭐'.repeat(r.stars)||'٠':'—'}</td></tr>`}).join('')}</table></div></div>
    <div class="card"><h2>الاختبارات التجريبية</h2>${u.tests.length?`<ul class="lst">${u.tests.slice(-10).reverse().map(t=>`<li>${new Date(t.ts).toLocaleDateString('ar-OM')} — ${({math:'الرياضيات',science:'العلوم',mix:'مختلط'})[t.subj]}: <b>${toAr(t.sc)} من ${toAr(t.tot)}</b> في ${toAr(Math.ceil(t.secs/60))} دقيقة</li>`).join('')}</ul>`:'<p>لم تخض اختبارًا بعد. <a href="#test" style="color:var(--blue)">ابدأ الآن</a></p>'}</div>
    <div class="card"><h2>تقرير لولي الأمر والمعلمة</h2><p>انسخ ملخص التقدم وأرسله عبر الواتساب.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="copyRep">نسخ التقرير</button>${users.length>1?`<span class="tg">${users.map(n=>`<button data-u="${esc(n)}" class="${n===DB.cur?'sel':''}">${esc(DB.users[n].name||n)}</button>`).join('')}</span>`:''}</div><p id="copied" style="color:var(--ok)"></p><p class="src">${u.guest?'🎮 أنت في وضع التدريب بدون رقم سري، ونتائجك لا تُحفظ. ادخل برقمك السري من الصفحة الرئيسية لتُحفظ.':URL_?(u.code?'نتائجك تُرسل إلى معلمتك تلقائيًا.'+(DB.queue.length?' (بعضها ينتظر الاتصال بالإنترنت)':''):'ادخل برقمك السري من الصفحة الرئيسية لتصل نتائجك إلى معلمتك.'):'تُحفظ النتائج على هذا الجهاز.'}</p></div>`;
+  tabCards($('#meBody'),'me');
   $('#copyRep').onclick=()=>{const t=`تقرير منصة القبس | TIMSS 2027 – الصف الرابع\nالطالب: ${name}${u.cls?' – الصف '+u.cls:''}\nالنجوم: ${totalStars()} من ${ALL.length*3}\nالدروس المنجزة: ${done.length} من ${ALL.length}\n`+done.map(l=>`- ${l.title}: ${u.lessons[l.id].best}/${l.qs.length} صحيحة (${'⭐'.repeat(u.lessons[l.id].stars)})`).join('\n')+(u.tests.length?`\nآخر اختبار تجريبي: ${u.tests.at(-1).sc} من ${u.tests.at(-1).tot}`:'');
     navigator.clipboard.writeText(t).then(()=>$('#copied').textContent='تم النسخ ✔',()=>$('#copied').textContent='تعذّر النسخ في هذا المتصفح.')};
   $$('#meBody [data-u]').forEach(b=>b.onclick=()=>{DB.cur=b.dataset.u;save();refreshTop();renderMe();hello()})}
@@ -768,7 +863,7 @@ function renderEnrich(){
   h+=`<h2 style="font-size:26px;margin:26px 0 4px">مخرجات TIMSS للصف الرابع – رياضيات</h2><div class="lessons">${m.map(card).join('')}</div>`;
   h+=`<h2 style="font-size:26px;margin:10px 0 4px">مخرجات TIMSS للصف الرابع – علوم</h2>`;
   sc.forEach(l=>{if(l.area!==area){h+=(area?'</div>':'')+`<div class="area">${l.area}</div><div class="lessons">`;area=l.area}h+=card(l,n++)});
-  $('#enrBody').innerHTML=h+'</div><p class="src" style="padding-bottom:30px">المصدر: المادة الإثرائية الداعمة لتجويد تعلّم العلوم والرياضيات – الصف الرابع، اللجنة الرئيسة للإشراف على تجويد تعلّم الطلبة، وزارة التعليم. أرقام الصفحات من الكتاب.</p>'}
+  $('#enrBody').innerHTML=h+'</div><p class="src" style="padding-bottom:30px">المصدر: المادة الإثرائية الداعمة لتجويد تعلّم العلوم والرياضيات – الصف الرابع، اللجنة الرئيسة للإشراف على تجويد تعلّم الطلبة، وزارة التعليم. أرقام الصفحات من الكتاب.</p>';tabList($('#enrBody'),'enrich')}
 
 /* teacher */
 let TD=null,tFilter='',tSearch='',tOpen='';
@@ -802,6 +897,42 @@ function renderTeacher(){
 async function loadT(pin){if(!pin)return;const e=$('#tErr');if(e)e.textContent='جارٍ التحميل...';
   try{const r=await api({action:'teacher',pin});if(!r.ok){sessionStorage.removeItem('tpin');TD=null;if($('#tErr'))$('#tErr').textContent='كلمة المرور غير صحيحة.';else renderTeacher();return}
     sessionStorage.setItem('tpin',pin);TD=r.students;renderTeacher()}catch(x){if($('#tErr'))$('#tErr').textContent='تعذّر الاتصال بجدول Google. تحققي من الإنترنت ومن الرابط في config.js.'}}
+
+
+/* tabs: one screen per section */
+const TABSEL={};
+function tabify(box,key,titleOf){
+  if(!box)return;const kids=[...box.children].filter(e=>!e.classList.contains('tabbar'));
+  let groups=[];
+  kids.forEach(el=>{const t=titleOf(el);if(t!==null){groups.push({t,els:t===''?[el]:[]});if(t!=='')return;} if(t===''){return} if(!groups.length)groups.push({t:'',els:[]});groups[groups.length-1].els.push(el)});
+  groups=groups.filter(g=>g.els.length);
+  if(groups.length<2)return;
+  const bar=document.createElement('div');bar.className='tabbar';bar.setAttribute('role','tablist');
+  groups.forEach((g,k)=>{const b=document.createElement('button');b.textContent=g.t||('القسم '+toAr(k+1));b.setAttribute('role','tab');b.onclick=()=>{sTap();sel(k)};bar.appendChild(b)});
+  box.prepend(bar);
+  function sel(k){TABSEL[key]=k;groups.forEach((g,j)=>g.els.forEach(e=>e.classList.toggle('tabhide',j!==k)));[...bar.children].forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-selected',j===k)})}
+  sel(Math.min(TABSEL[key]||0,groups.length-1))}
+const headTitle=el=>{if(el.matches('h2,.area')){const t=el.textContent.trim();return t.includes('رياضيات')?'الرياضيات':t.includes('علوم')&&el.tagName==='H2'?null:t}return undefined};
+const listTitle=el=>{const r=headTitle(el);if(r===undefined)return el.matches('.src')?undefined:undefined;if(r===null){el.remove();return undefined}el.classList.add('tabhead');return r};
+const cardTitle=el=>{const hs=[...el.querySelectorAll(':scope>h2,:scope>.card>h2,:scope>div>h2')].map(h=>h.textContent.trim());return hs.length?hs.join(' · '):(el.querySelector('img')?'صور توضيحية':'')};
+function tabCards(box,key){
+  if(!box||box.querySelector(':scope>.tabbar'))return;
+  const kids=[...box.children];if(kids.length<2)return;
+  const bar=document.createElement('div');bar.className='tabbar';bar.setAttribute('role','tablist');
+  kids.forEach((el,k)=>{const b=document.createElement('button');b.textContent=cardTitle(el);b.setAttribute('role','tab');b.onclick=()=>{sTap();sel(k)};bar.appendChild(b);el.classList.add('tpanel')});
+  box.prepend(bar);
+  function sel(k){TABSEL[key]=k;kids.forEach((e,j)=>e.classList.toggle('tabhide',j!==k));[...bar.children].forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-selected',j===k)})}
+  sel(Math.min(TABSEL[key]||0,kids.length-1))}
+function tabList(box,key){
+  if(!box)return;const kids=[...box.children];const groups=[];
+  kids.forEach(el=>{if(el.matches('h2,.area')){const t=el.textContent.trim();if(el.tagName==='H2'&&t.includes('علوم')){el.remove();return}const tt=t.includes('رياضيات')&&el.tagName==='H2'?'الرياضيات':t;const ex=groups.find(g=>g.t===tt);if(ex){groups.push(groups.splice(groups.indexOf(ex),1)[0])}else groups.push({t:tt,els:[]});el.remove();return}
+    if(el.matches('.src')){return} if(!groups.length)groups.push({t:'الكل',els:[]});groups[groups.length-1].els.push(el)});
+  if(groups.length<2)return;
+  const bar=document.createElement('div');bar.className='tabbar';
+  groups.forEach((g,k)=>{const b=document.createElement('button');b.textContent=g.t;b.onclick=()=>{sTap();sel(k)};bar.appendChild(b)});
+  box.prepend(bar);
+  function sel(k){TABSEL[key]=k;groups.forEach((g,j)=>g.els.forEach(e=>e.classList.toggle('tabhide',j!==k)));[...bar.children].forEach((b,j)=>b.classList.toggle('on',j===k))}
+  sel(Math.min(TABSEL[key]||0,groups.length-1))}
 
 /* lightbox */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(b){const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${b.dataset.big}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d)}});
@@ -845,6 +976,7 @@ function route(){
   else{view('home');navOn('home')}
 }
 window.addEventListener('hashchange',route);
+tabCards(document.querySelector('#v-about .prose'),'about');tabCards(document.querySelector('#v-parents .prose'),'parents');
 hello();refreshTop();route();flush();
 }
 </script>
