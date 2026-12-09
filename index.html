@@ -1200,7 +1200,7 @@ function renderLesson(id){try{const u=me();if(DB.cur&&ALL.find(l=>l.id===id)){u.
   if(L.id==='m5')pic=`<img src="fishpie.jpg" alt="" style="max-width:260px;margin:auto">`;
   window._sidePh='';{const PH={math:['scene-class','scene-lab'],science:['scene-lab','scene-class'],timss:['scene-class','scene-lab']};
    const arr=PH[L.subj]||PH.timss,k=Math.max(0,((SUBJECTS[L.subj]||{lessons:[]}).lessons).findIndex(x=>x.id===L.id)),ph=`<img class="ideaPh" src="${arr[k%arr.length]}.jpg" alt="" loading="lazy">`;
-   if(!pic)pic=ph;else if(!/^<.test(pic)&&!L.grid)pic+=ph.replace('ideaPh','ideaPh fill')}
+   if(!pic)pic=ph;else if(!/^<img/.test(pic)&&!L.grid)pic+=ph.replace('ideaPh','ideaPh fill')}
   const st=lessonStars(id),rec=me().lessons[id];
   $('#lIdea').innerHTML=`<div class="ideaGrid" ${pic?'':'style="grid-template-columns:1fr"'}><div style="display:grid;gap:14px">${L.out?`<div class="card idea"><h2>🎯 المخرج التعليمي</h2><p style="margin:0">${L.out}</p></div>`:''}<div class="card idea"><h2>💡 ${L.out?'ملخص':'افهم الفكرة'}</h2><ul>${L.idea.map(x=>`<li>${x}</li>`).join('')}</ul></div>${L.myth?`<div class="card idea" style="border-color:var(--sun)"><h2>⚠️ انتبه للمفهوم الخاطئ</h2><p style="margin:0 0 6px">${L.myth[0]}</p><p style="margin:0"><b>${L.myth[1]}</b></p></div>`:''}${window._sidePh}</div><div class="ideaPic">${pic}</div></div>
    <div class="startRow"><button class="btn sun" id="startQ">${L.act||'ابدأ الأنشطة'} (${toAr(L.qs.length)} سؤالًا)</button>${rec?`<span style="color:var(--soft)">أكثر إجابات صحيحة: ${toAr(rec.best)} من ${toAr(L.qs.length)} ${'⭐'.repeat(st)}</span>`:''}</div>`;
