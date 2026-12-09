@@ -437,10 +437,29 @@ body.quiz .mrow{padding:4px 0}
 body.quiz .tg button{min-height:38px;padding:4px 10px}
 body.quiz .qlegend{line-height:1.5;margin-bottom:10px;position:relative;z-index:1}
 @media (min-width:900px){
- body.quiz .mlist:has(>.mrow:nth-child(5)):not(:has(img)):not(:has(.cmp)){display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+ body.quiz .mlist:has(>.mrow:nth-child(5)):not(:has(.cmp)){display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+ body.quiz .mlist .mrow:has(img){grid-template-columns:88px minmax(0,1fr)!important}
+ body.quiz .mlist .mrow img{max-height:72px}
+ body.quiz .mlist .tg button{padding:3px 9px;min-height:36px;font-size:14px}
  body.quiz .mlist .mrow:not(.cmprow){grid-template-columns:minmax(90px,170px) minmax(0,1fr)}
- body.quiz .qcard:has(.qtab) .qimg{max-height:calc(100vh - 620px)}
- body.quiz .qcard:has(.mrow:nth-child(4)) .qimg{max-height:calc(100vh - 500px)}
+}
+/* image questions: picture beside the question, as large as the screen allows */
+@media (min-width:900px){
+ body.quiz .qbox{max-width:min(1500px,96vw)}
+ body.quiz .qcard:has(>.qimg){display:grid;grid-template-columns:minmax(330px,1fr) minmax(0,1.35fr);column-gap:26px;grid-auto-rows:min-content;align-content:start}
+ body.quiz .qcard:has(>.qimg)>*{grid-column:1}
+ body.quiz .qcard:has(>.qimg)>.qimg{grid-column:2;grid-row:1/span 30;align-self:center;justify-self:center;margin:0;width:auto;max-width:100%;min-height:0;
+   height:calc(100vh - 190px);max-height:calc(100vh - 190px);object-fit:contain;background:#fff}
+ body.quiz .qcard:has(>.qimg) .opts{grid-template-columns:1fr 1fr}
+ body.quiz .qcard:has(>.qimg) .opts.pics{grid-template-columns:1fr 1fr}
+ body.quiz .qcard:has(>.qimg) .opt.big{min-height:64px;font-size:34px}
+ body.quiz .qcard:has(>.qimg) .qact{flex-wrap:nowrap;gap:6px}
+ body.quiz .qcard:has(>.qimg) .qact .btn{padding:6px 12px;min-height:44px;white-space:nowrap}
+ body.quiz .qcard:has(>.qimg) .mrow{padding:2px 0}
+ body.quiz .qcard:not(:has(>.qimg)) .opt.big{min-height:88px;font-size:46px}
+ body.quiz .qcard:not(:has(>.qimg)) .opt.pic img{max-height:200px}
+ body.quiz .qcard:has(>.qimg) .mlist .mrow:not(.cmprow){grid-template-columns:minmax(80px,130px) minmax(0,1fr)}
+ body.quiz .qcard:has(>.qimg) .mlist{display:block!important}
 }
 </style>
 <section id="v-about" class="view hide">
